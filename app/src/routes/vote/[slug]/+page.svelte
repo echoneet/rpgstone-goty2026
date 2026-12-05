@@ -198,6 +198,49 @@
 	const fmtDate = (d: string | null) =>
 		d ? new Date(d).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 
+	// ---- category chip strip: wheel / arrow scrolling, keep current chip in view ----
+	let chipsEl: HTMLElement | undefined = $state();
+	let chipLeft = $state(false);
+	let chipRight = $state(false);
+	let chipsCentered = false;
+	function updateChipArrows() {
+		if (!chipsEl) return;
+		chipLeft = chipsEl.scrollLeft > 4;
+		chipRight = chipsEl.scrollLeft + chipsEl.clientWidth < chipsEl.scrollWidth - 4;
+	}
+	function scrollChips(dir: number) {
+		chipsEl?.scrollBy({ left: dir * chipsEl.clientWidth * 0.7, behavior: 'smooth' });
+	}
+	function chipWheel(e: WheelEvent) {
+		// Mouse wheel (vertical) scrolls the strip sideways; trackpad sideways swipes work as is.
+		if (!chipsEl || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+		if (chipsEl.scrollWidth <= chipsEl.clientWidth) return;
+		e.preventDefault();
+		chipsEl.scrollLeft += e.deltaY;
+	}
+	$effect(() => {
+		void data.category.slug;
+		const el0 = chipsEl;
+		const smooth = chipsCentered; // jump on first load, glide when switching category
+		chipsCentered = true;
+		const cur = el0?.querySelector<HTMLElement>('.chip.cur');
+		if (el0 && cur) {
+			const target = cur.offsetLeft - (el0.clientWidth - cur.offsetWidth) / 2;
+			el0.scrollTo({ left: target, behavior: smooth ? 'smooth' : 'instant' });
+		}
+		updateChipArrows();
+		const ro = new ResizeObserver(updateChipArrows);
+		const el = chipsEl;
+		if (el) {
+			ro.observe(el);
+			el.addEventListener('wheel', chipWheel, { passive: false });
+		}
+		return () => {
+			ro.disconnect();
+			el?.removeEventListener('wheel', chipWheel);
+		};
+	});
+
 	let catMenu = $state(false);
 	let userMenu = $state(false);
 	function closeMenus(e: MouseEvent) {
@@ -275,7 +318,9 @@
 			<i class:full={n === 3} class:part={n > 0 && n < 3} class:cur={c.slug === data.category.slug}></i>
 		{/each}
 	</div>
-	<nav class="chips" aria-label="หมวดทั้งหมด">
+	<div class="chipwrap">
+	{#if chipLeft}<button class="chipnav l" aria-label="เลื่อนซ้าย" onclick={() => scrollChips(-1)}>‹</button>{/if}
+	<nav class="chips" aria-label="หมวดทั้งหมด" bind:this={chipsEl} onscroll={updateChipArrows}>
 		{#each data.categories as c, i (c.slug)}
 			{@const n = c.slug === data.category.slug ? picks.length : c.picked}
 			{@const cur = c.slug === data.category.slug}
@@ -292,6 +337,8 @@
 			</a>
 		{/each}
 	</nav>
+	{#if chipRight}<button class="chipnav r" aria-label="เลื่อนขวา" onclick={() => scrollChips(1)}>›</button>{/if}
+	</div>
 </header>
 
 <main>
@@ -668,12 +715,48 @@
 		outline: 2px solid var(--accent-ink);
 		outline-offset: 1px;
 	}
+	.chipwrap {
+		position: relative;
+	}
 	.chips {
 		display: flex;
 		gap: 8px;
 		padding: 2px 32px 12px;
 		overflow-x: auto;
 		scrollbar-width: none;
+		overscroll-behavior-x: contain;
+	}
+	/* Mouse users get a thin scrollbar as a hint that the strip scrolls */
+	@media (pointer: fine) {
+		.chips {
+			scrollbar-width: thin;
+			scrollbar-color: rgba(26, 16, 6, 0.45) transparent;
+			padding-bottom: 8px;
+		}
+	}
+	.chipnav {
+		position: absolute;
+		top: 0;
+		bottom: 10px;
+		width: 44px;
+		border: 0;
+		font-size: 24px;
+		font-weight: 700;
+		line-height: 1;
+		color: var(--accent-ink);
+		z-index: 1;
+	}
+	.chipnav.l {
+		left: 0;
+		text-align: left;
+		padding-left: 10px;
+		background: linear-gradient(90deg, var(--accent) 55%, transparent);
+	}
+	.chipnav.r {
+		right: 0;
+		text-align: right;
+		padding-right: 10px;
+		background: linear-gradient(270deg, var(--accent) 55%, transparent);
 	}
 	.chip {
 		flex: none;
