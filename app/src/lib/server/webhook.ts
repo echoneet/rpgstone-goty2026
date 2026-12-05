@@ -2,8 +2,6 @@ import { sqlite } from './db';
 import type { SessionUser } from './auth';
 import { censoredBallot } from './ballot';
 
-const RANK_LABEL = ['🥇', '🥈', '🥉'];
-
 /** "Best Action / Adventure Game" → "Action / Adventure"; "Game of the Year" stays. */
 export const shortName = (name: string) =>
 	name.replace(/^Best /, '').replace(/ Game$/, '') || name;
@@ -38,21 +36,15 @@ export function enqueueVoteReport(ballotId: number, user: SessionUser) {
 
 	// One inline field per category (Discord shows 3 per row on desktop, stacked on phones):
 	//   Game of the Year
-	//   🥉 Grand Theft Auto VI
-	//   🔒 ซ่อนอีก 2 เกม
+	//   Grand Theft Auto VI
+	// Only the revealed game, without its rank; the hidden picks are not mentioned.
 	// Limits: 25 fields, name ≤ 256, value ≤ 1024, all embed text ≤ 6000.
 	const fields: { name: string; value: string; inline: boolean }[] = [];
 	let size = author.length;
 	for (const c of cats.slice(0, 25)) {
 		const shown = c.slots.find((s) => s.name);
-		const hidden = c.slots.length - (shown ? 1 : 0);
-		const value = [
-			shown ? `${RANK_LABEL[shown.rank - 1]} ${escapeMd(shown.name!)}` : null,
-			hidden ? `🔒 ซ่อนอีก ${hidden} เกม` : null
-		]
-			.filter(Boolean)
-			.join('\n')
-			.slice(0, 1024);
+		if (!shown) continue;
+		const value = escapeMd(shown.name!).slice(0, 1024);
 		const name = shortName(c.name).slice(0, 256);
 		if (size + name.length + value.length > 5900) break;
 		size += name.length + value.length;

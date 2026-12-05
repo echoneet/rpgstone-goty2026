@@ -59,7 +59,7 @@ Game of the Year · Best RPG · Best Action / Adventure · Best Narrative · Bes
 ## Censored picks (privacy)
 
 - Wherever a submitted ballot is shown (Already voted screen, "Share my picks"): reveal **only one randomly chosen pick per category**; the others show as a black "HIDDEN GAME" bar. Rank numbers stay visible.
-- **Discord webhook**: the message posted when someone votes follows the same rule — one random pick per category, others censored (e.g. `||spoiler||` or `█████`).
+- **Discord webhook**: the message posted when someone votes shows only the one revealed game per category, **without its rank**; hidden picks are not shown or counted (changed 2026-12-05 for readability). Layout: one inline field per category (3 per row on desktop), Game of the Year first.
 - Choose the revealed pick **on the server**, so hidden names never reach the browser or Discord.
 
 ## Decisions (2026-12-05)
@@ -71,7 +71,7 @@ Game of the Year · Best RPG · Best Action / Adventure · Best Narrative · Bes
 - Game catalog: lives in the **DB** (seeded by import), no admin screen.
 - Results: **no admin/results UI** — organizers query the DB directly after voting closes.
 - Share my picks: **copyable image** (censored like the Already voted screen).
-- Discord webhook: censored picks shown as `████`; message **names the voter**.
+- Discord webhook: shows only the revealed game per category (no rank, no `████`); message **names the voter**.
 - Submit allowed with unfinished categories; partial picks count, empty categories add nothing.
 - UI language: **Thai only**.
 
