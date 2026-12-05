@@ -1,7 +1,7 @@
 # RPG Stone GOTY 2026 — Community Vote
 
 The RPG Stone community's Game of the Year 2026 vote. Members sign in with Discord, rank their top 3 games in each
-of 25 categories (The Game Awards 2026 categories plus Most Disappointing), and submit one final ballot. Each submitted
+of 25 categories (The Game Awards 2026 categories plus Most Disappointing), and submit one ballot (editable until voting closes). Each submitted
 ballot is posted to a Discord channel with the picks censored and one pick revealed at random.
 
 Live site: https://rpgstone-goty2026.echoneet.com (UI in Thai)
@@ -12,7 +12,7 @@ Live site: https://rpgstone-goty2026.echoneet.com (UI in Thai)
 - Each category: pick up to 3 games, drag to reorder. Picks save automatically.
 - Voters can add games from the site's catalog (IGDB import). An added game shows only on that voter's own list
   until enough submitted ballots include it, then it joins the shared list.
-- Submit once. A submitted ballot is final.
+- Submit once; a submitted ballot can be edited and resubmitted until voting closes (each resubmit posts an updated Discord report).
 - Scoring happens only in the database, never in the UI: 1st = 3 pts, 2nd = 2, 3rd = 1; ties go to the game with
   more 1st places. The results query is in [app/README.md](app/README.md#ops-sql).
 - Voting is closed by hand (a setting in the database); there is no admin page.

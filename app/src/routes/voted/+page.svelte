@@ -3,7 +3,7 @@
 	import { drawShareImage } from '#lib/shareImage.ts';
 	import type { PageProps } from './$types';
 
-	let { data }: PageProps = $props();
+	let { data, form }: PageProps = $props();
 	const RANK_COLORS = ['var(--gold)', 'var(--silver)', 'var(--bronze)'];
 	const when = $derived(
 		new Date(data.submittedAt).toLocaleString('th-TH', { dateStyle: 'long', timeStyle: 'short' })
@@ -48,15 +48,19 @@
 <main>
 	<div class="kicker">RPG Stone · GOTY 2026</div>
 	<h1>คุณโหวตไปแล้ว</h1>
-	<p class="lead">ขอบคุณ {data.user.username} ที่ร่วมโหวต บัตรของคุณส่งเมื่อ {when} และแก้ไขไม่ได้อีก</p>
+	<p class="lead">ขอบคุณ {data.user.username} ที่ร่วมโหวต บัตรของคุณส่งเมื่อ {when}{#if data.open}{' '}แก้ไขคำตอบได้จนกว่าจะปิดโหวต{/if}</p>
 
 	<div class="share">
 		<button class="btn btn-accent" disabled={shareState === 'busy'} onclick={copyImage}>แชร์อันดับของฉัน (คัดลอกรูป)</button>
 		<button class="btn btn-ghost" disabled={shareState === 'busy'} onclick={saveImage}>บันทึกรูป</button>
+		{#if data.open}
+			<form method="post" action="?/edit"><button class="btn btn-ghost">แก้ไขคำตอบ</button></form>
+		{/if}
 		<span class="sharemsg" aria-live="polite">
 			{#if shareState === 'busy'}กำลังสร้างรูป…{:else if shareState === 'copied'}คัดลอกรูปแล้ว วางในแชตได้เลย{:else if shareState === 'saved'}บันทึกรูปแล้ว{:else if shareState === 'error'}สร้างรูปไม่สำเร็จ{/if}
 		</span>
 	</div>
+	{#if form?.message}<div class="err">{form.message}</div>{/if}
 
 	{#each data.categories as c (c.slug)}
 		<section class="cat">
@@ -187,6 +191,10 @@
 		gap: 10px;
 		align-items: center;
 		margin: 0 0 28px;
+	}
+	.err {
+		color: #ff8a80;
+		margin: -16px 0 24px;
 	}
 	.sharemsg {
 		color: var(--muted);

@@ -33,7 +33,7 @@ Secrets stay in `.env` (git-ignored). The test sign-in form keeps showing under 
 - Top 3 ranking: click to pick, ✕ / click again to remove, drag ⠿ to reorder (mouse + touch), autosave
 - Search + sort; platform filter appears once games have platform data (IGDB import)
 - Add a game from the catalog (personal, "เพิ่มโดยคุณ"); auto-promote at `settings.promote_threshold` submitted voters
-- Submit once (final), revealed pick chosen at submit; "คุณโหวตไปแล้ว" screen gets only the revealed name from the server
+- Submit, then edit + resubmit while voting is open (ballots.editing flag); "คุณโหวตไปแล้ว" screen gets only the revealed name from the server
 - Discord webhook outbox (`DISCORD_WEBHOOK_URL`), retries + 429 handling; censored with ████ and names the voter; kept within Discord's embed limits
 - 25 categories; catalog for "เพิ่มเกม" loads on demand (`/api/catalog`)
 - "Share my picks": copy / save a PNG of the censored ballot, drawn in the browser

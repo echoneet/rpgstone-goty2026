@@ -28,11 +28,11 @@ function botAvatarUrl() {
 }
 
 /** Called inside the submit transaction: the vote and its report are saved together. */
-export function enqueueVoteReport(ballotId: number, user: SessionUser) {
+export function enqueueVoteReport(ballotId: number, user: SessionUser, edited = false) {
 	const cats = submittedBallot(ballotId).filter((c) => c.slots.length > 0);
 	// Game of the Year on top, then the rest in page order.
 	cats.sort((a, b) => Number(b.slug === 'game-of-the-year') - Number(a.slug === 'game-of-the-year'));
-	const author = `${user.username} ส่งบัตรโหวตแล้ว`.slice(0, 256);
+	const author = `${user.username} ${edited ? 'แก้ไขบัตรโหวตแล้ว' : 'ส่งบัตรโหวตแล้ว'}`.slice(0, 256);
 
 	// One inline field per category (Discord shows 3 per row on desktop, stacked on phones):
 	//   Game of the Year

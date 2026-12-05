@@ -27,8 +27,16 @@
 
 <main>
 	<div class="kicker">RPG Stone · GOTY 2026</div>
-	<h1>ตรวจสอบก่อนส่งโหวต</h1>
-	<p class="lead">ดูอันดับของคุณในทุกหมวดอีกครั้ง <b>ส่งแล้วจะแก้ไขไม่ได้อีก</b></p>
+	{#if data.editing}
+		<h1>แก้ไขคำตอบ</h1>
+		<p class="lead">
+			กด “แก้ไข” ในหมวดที่ต้องการเปลี่ยน แล้วกด <b>ส่งโหวตอีกครั้ง</b> เพื่อยืนยัน
+			ระหว่างนี้คะแนนจะนับตามคำตอบล่าสุดที่บันทึกไว้
+		</p>
+	{:else}
+		<h1>ตรวจสอบก่อนส่งโหวต</h1>
+		<p class="lead">ดูอันดับของคุณในทุกหมวดอีกครั้ง ส่งแล้วยังกลับมาแก้ไขได้จนกว่าจะปิดโหวต</p>
+	{/if}
 
 	{#if notFilled.length > 0}
 		<div class="warn">ยังมี {notFilled.length} หมวดที่เลือกไม่ครบ 3 อันดับ</div>
@@ -66,7 +74,9 @@
 
 	<div class="actions">
 		<a class="btn btn-ghost" href="/vote/{lastSlug}">← กลับไปแก้</a>
-		<button class="btn btn-accent" disabled={!data.open} onclick={() => (dialogOpen = true)}>ส่งโหวต ✓</button>
+		<button class="btn btn-accent" disabled={!data.open} onclick={() => (dialogOpen = true)}
+			>{data.editing ? 'ส่งโหวตอีกครั้ง ✓' : 'ส่งโหวต ✓'}</button
+		>
 	</div>
 	{#if !data.open}<div class="err">ปิดการโหวตแล้ว</div>{/if}
 </main>
@@ -78,8 +88,11 @@
 		onclick={(e) => e.target === e.currentTarget && !submitting && (dialogOpen = false)}
 	>
 		<div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
-			<h3 id="confirm-title">ยืนยันส่งโหวต?</h3>
-			<p>ส่งแล้วจะ<b>แก้ไขไม่ได้อีก</b> และจะโพสต์แจ้งในช่อง Discord ของ RPG Stone</p>
+			<h3 id="confirm-title">{data.editing ? 'ยืนยันส่งคำตอบที่แก้ไข?' : 'ยืนยันส่งโหวต?'}</h3>
+			<p>
+				{data.editing ? 'จะโพสต์บัตรที่แก้ไขแล้ว' : 'จะโพสต์แจ้ง'}ในช่อง Discord ของ RPG Stone
+				กลับมาแก้ไขได้จนกว่าจะปิดโหวต
+			</p>
 			{#if notFilled.length > 0}
 				<p class="mwarn">ยังมี {notFilled.length} หมวดที่เลือกไม่ครบ 3 อันดับ</p>
 			{/if}

@@ -1,0 +1,1 @@
+ALTER TABLE `ballots` ADD `editing` integer DEFAULT 0 NOT NULL;

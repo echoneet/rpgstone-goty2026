@@ -34,7 +34,7 @@ Game of the Year · Best RPG · Best Action / Adventure · Best Narrative · Bes
 - **Reorder by drag & drop** (⠿ handle; touch: hold and drag). No up/down buttons.
 - Category is **done** when it has 3 picks. A voter may pick only 1 or 2 games; those picks **still count** (1st = 3, 2nd = 2). (Changed 2026-12-05; earlier rule was "fewer than 3 = not counted".)
 - Picks save automatically while voting.
-- **One ballot per member. Submitted ballot is final** (no editing).
+- **One ballot per member.** Submitted ballot can be edited and resubmitted until voting closes.
 
 ## Scoring (backend only — never shown in the UI)
 

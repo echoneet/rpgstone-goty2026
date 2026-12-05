@@ -1,13 +1,14 @@
 import { redirect, fail } from '@sveltejs/kit';
 import { userAvatarUrl } from '#lib/server/auth.ts';
-import { BallotError, draftBallot, getBallot, submitBallot, votingOpen } from '#lib/server/ballot.ts';
+import { BallotError, draftBallot, getBallot, isLocked, submitBallot, votingOpen } from '#lib/server/ballot.ts';
 
 export const load = ({ locals }) => {
 	if (!locals.user) redirect(303, '/signin?next=/review');
-	if (getBallot(locals.user.id)?.submittedAt) redirect(303, '/voted');
+	if (isLocked(locals.user.id)) redirect(303, '/voted');
 	return {
 		user: { username: locals.user.username, avatarUrl: userAvatarUrl(locals.user) },
 		open: votingOpen(),
+		editing: !!getBallot(locals.user.id)?.editing,
 		categories: draftBallot(locals.user.id)
 	};
 };

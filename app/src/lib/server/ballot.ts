@@ -28,9 +28,16 @@ export function listCategories(): Category[] {
 }
 
 export function getBallot(userId: number) {
-	return sqlite.prepare('SELECT id, submitted_at AS submittedAt FROM ballots WHERE user_id = ?').get(userId) as
-		| { id: number; submittedAt: number | null }
-		| undefined;
+	const row = sqlite
+		.prepare('SELECT id, submitted_at AS submittedAt, editing FROM ballots WHERE user_id = ?')
+		.get(userId) as { id: number; submittedAt: number | null; editing: number } | undefined;
+	return row && { ...row, editing: row.editing === 1 };
+}
+
+/** Submitted and not reopened for edits: the voter sees the read-only "already voted" screen. */
+export function isLocked(userId: number) {
+	const b = getBallot(userId);
+	return !!b?.submittedAt && !b.editing;
 }
 
 function ensureBallot(userId: number): number {
@@ -89,7 +96,21 @@ export class BallotError extends Error {}
 
 function assertEditable(userId: number) {
 	if (!votingOpen()) throw new BallotError('ปิดการโหวตแล้ว');
-	if (getBallot(userId)?.submittedAt) throw new BallotError('คุณส่งบัตรลงคะแนนไปแล้ว');
+	if (isLocked(userId)) throw new BallotError('คุณส่งบัตรลงคะแนนไปแล้ว');
+}
+
+/**
+ * Reopens a submitted ballot for edits. It stays submitted (and counted) meanwhile;
+ * picks change as they are saved, and resubmitting posts the updated ballot to Discord.
+ */
+export function startEditing(userId: number) {
+	sqlite.transaction(() => {
+		if (!votingOpen()) throw new BallotError('ปิดการโหวตแล้ว');
+		const res = sqlite
+			.prepare('UPDATE ballots SET editing = 1, updated_at = ? WHERE user_id = ? AND submitted_at IS NOT NULL')
+			.run(Date.now(), userId);
+		if (res.changes !== 1) throw new BallotError('ยังไม่ได้ส่งบัตรลงคะแนน');
+	}).immediate();
 }
 
 export function savePicks(userId: number, categoryId: number, gameIds: number[]) {
@@ -123,15 +144,18 @@ export function addGames(userId: number, categoryId: number, gameIds: number[]) 
 }
 
 /**
- * Final submit. Marks the ballot submitted (once),
+ * Submit, or resubmit after edits. Marks the ballot submitted,
  * auto-promotes voter-added games that reached the threshold, and queues the Discord report.
  */
 export function submitBallot(user: SessionUser) {
 	sqlite.transaction(() => {
 		if (!votingOpen()) throw new BallotError('ปิดการโหวตแล้ว');
 		const ballotId = ensureBallot(user.id);
+		const edited = !!getBallot(user.id)?.editing;
 		const res = sqlite
-			.prepare('UPDATE ballots SET submitted_at = ? WHERE id = ? AND submitted_at IS NULL')
+			.prepare(
+				'UPDATE ballots SET submitted_at = ?, editing = 0 WHERE id = ? AND (submitted_at IS NULL OR editing = 1)'
+			)
 			.run(Date.now(), ballotId);
 		if (res.changes !== 1) throw new BallotError('คุณส่งบัตรลงคะแนนไปแล้ว');
 
@@ -140,7 +164,7 @@ export function submitBallot(user: SessionUser) {
 			.all(ballotId) as { categoryId: number; rank: number; gameId: number }[];
 
 		promoteAddedGames(picked);
-		enqueueVoteReport(ballotId, user);
+		enqueueVoteReport(ballotId, user, edited);
 	}).immediate();
 }
 
@@ -197,7 +221,7 @@ export type DraftCategory = {
 	picks: { rank: number; name: string; coverUrl: string | null; releaseDate: string | null }[];
 };
 
-/** The voter's own unsubmitted picks, for the review screen (all names: it is their own ballot). */
+/** The voter's own picks (draft or being edited), for the review screen (all names: it is their own ballot). */
 export function draftBallot(userId: number): DraftCategory[] {
 	const rows = sqlite
 		.prepare(

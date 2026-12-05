@@ -85,6 +85,7 @@ export const ballots = sqliteTable('ballots', {
 		.unique()
 		.references(() => users.id),
 	submittedAt: integer('submitted_at'),
+	editing: integer('editing').notNull().default(0), // 1 = submitted, reopened for edits until resubmitted
 	updatedAt: integer('updated_at').notNull()
 });
 

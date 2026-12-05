@@ -359,6 +359,9 @@
 	{#if !data.open}
 		<div class="closed">ปิดการโหวตแล้ว ขอบคุณที่ร่วมสนุก</div>
 	{/if}
+	{#if data.editing && data.open}
+		<div class="closed editing">กำลังแก้ไขคำตอบ — อย่าลืมกด <b>ส่งโหวต</b> อีกครั้งเพื่อยืนยัน</div>
+	{/if}
 
 	<section class="hero">
 		<div class="catno">
@@ -830,6 +833,10 @@
 		padding: 14px 18px;
 		border-radius: 6px;
 		margin-bottom: 24px;
+	}
+	.closed.editing {
+		background: #2d2615;
+		border-color: #7a6230;
 	}
 	.hero h1 {
 		font-family: var(--serif);

@@ -3,6 +3,7 @@ import { userAvatarUrl } from '#lib/server/auth.ts';
 import {
 	categoryGames,
 	getBallot,
+	isLocked,
 	listCategories,
 	picksByCategory,
 	votingOpen
@@ -10,7 +11,7 @@ import {
 
 export const load = ({ locals, params, url }) => {
 	if (!locals.user) redirect(303, `/signin?next=${encodeURIComponent(url.pathname)}`);
-	if (getBallot(locals.user.id)?.submittedAt) redirect(303, '/voted');
+	if (isLocked(locals.user.id)) redirect(303, '/voted');
 
 	const categories = listCategories();
 	const idx = categories.findIndex((c) => c.slug === params.slug);
@@ -21,6 +22,7 @@ export const load = ({ locals, params, url }) => {
 	return {
 		user: { username: locals.user.username, avatarUrl: userAvatarUrl(locals.user) },
 		open: votingOpen(),
+		editing: !!getBallot(locals.user.id)?.editing,
 		category,
 		categories: categories.map((c) => ({ slug: c.slug, name: c.name, picked: picks[c.id]?.length ?? 0 })),
 		prev: categories[idx - 1] ?? null,
