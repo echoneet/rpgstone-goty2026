@@ -515,5 +515,200 @@
    "Marvel's Wolverine",
    "Rhythm Heaven Groove"
   ]
+ },
+ "curated": {
+  "_note": "Recommended games added by RPG Stone (not TGA nominees). Shown after the nominees. Name = how we show it; igdbId pins the IGDB entry.",
+  "mobile-ongoing-game": [
+   {
+    "name": "Genshin Impact",
+    "igdbId": 119277
+   },
+   {
+    "name": "Honkai: Star Rail",
+    "igdbId": 178282
+   },
+   {
+    "name": "Zenless Zone Zero",
+    "igdbId": 200551
+   },
+   {
+    "name": "Wuthering Waves",
+    "igdbId": 202956
+   },
+   {
+    "name": "Pokémon Trading Card Game Pocket",
+    "igdbId": 288324
+   },
+   {
+    "name": "Pokémon Go",
+    "igdbId": 12515
+   },
+   {
+    "name": "Arena of Valor (RoV)",
+    "igdbId": 55044
+   },
+   {
+    "name": "Mobile Legends: Bang Bang",
+    "igdbId": 79392
+   },
+   {
+    "name": "Honor of Kings",
+    "igdbId": 44097
+   },
+   {
+    "name": "PUBG Mobile",
+    "igdbId": 95340
+   },
+   {
+    "name": "Free Fire",
+    "igdbId": 87622
+   },
+   {
+    "name": "Call of Duty: Mobile",
+    "igdbId": 106805
+   },
+   {
+    "name": "Clash Royale",
+    "igdbId": 15707
+   },
+   {
+    "name": "Brawl Stars",
+    "igdbId": 55945
+   },
+   {
+    "name": "Marvel Snap",
+    "igdbId": 202279
+   },
+   {
+    "name": "Arknights",
+    "igdbId": 123395
+   },
+   {
+    "name": "Blue Archive",
+    "igdbId": 139391
+   },
+   {
+    "name": "Fate/Grand Order",
+    "igdbId": 24493
+   },
+   {
+    "name": "Umamusume: Pretty Derby",
+    "igdbId": 97494
+   },
+   {
+    "name": "Cookie Run: Kingdom",
+    "igdbId": 142737
+   },
+   {
+    "name": "Love and Deepspace",
+    "igdbId": 275066
+   },
+   {
+    "name": "Infinity Nikki",
+    "igdbId": 228349
+   },
+   {
+    "name": "Monopoly Go!",
+    "igdbId": 243278
+   }
+  ],
+  "ongoing-game": [
+   {
+    "name": "Marvel Rivals",
+    "igdbId": 294041
+   },
+   {
+    "name": "Helldivers II",
+    "igdbId": 250616
+   },
+   {
+    "name": "Warframe",
+    "igdbId": 2903
+   },
+   {
+    "name": "Destiny 2",
+    "igdbId": 25657
+   },
+   {
+    "name": "Apex Legends",
+    "igdbId": 114795
+   },
+   {
+    "name": "Overwatch",
+    "igdbId": 125174
+   },
+   {
+    "name": "Valorant",
+    "igdbId": 126459
+   },
+   {
+    "name": "League of Legends",
+    "igdbId": 115
+   },
+   {
+    "name": "Counter-Strike 2",
+    "igdbId": 242408
+   },
+   {
+    "name": "Dota 2",
+    "igdbId": 2963
+   },
+   {
+    "name": "Path of Exile 2",
+    "igdbId": 125642
+   },
+   {
+    "name": "Diablo IV",
+    "igdbId": 125165
+   },
+   {
+    "name": "Monster Hunter Wilds",
+    "igdbId": 279661
+   },
+   {
+    "name": "Sea of Thieves",
+    "igdbId": 11137
+   },
+   {
+    "name": "Rainbow Six Siege",
+    "igdbId": 7360
+   },
+   {
+    "name": "Call of Duty: Warzone",
+    "igdbId": 217815
+   },
+   {
+    "name": "Delta Force",
+    "igdbId": 262186
+   },
+   {
+    "name": "Dead by Daylight",
+    "igdbId": 18866
+   },
+   {
+    "name": "Rocket League",
+    "igdbId": 11198
+   },
+   {
+    "name": "Minecraft",
+    "igdbId": 135400
+   },
+   {
+    "name": "Roblox",
+    "igdbId": 17269
+   },
+   {
+    "name": "World of Warcraft",
+    "igdbId": 123
+   },
+   {
+    "name": "The Elder Scrolls Online",
+    "igdbId": 1081
+   },
+   {
+    "name": "Old School RuneScape",
+    "igdbId": 79824
+   }
+  ]
  }
 }

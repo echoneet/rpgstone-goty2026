@@ -1,5 +1,5 @@
 // Imports the game catalog from IGDB into the games table, and fills covers / dates / platforms /
-// developer for games already there (the TGA nominees seeded by the app).
+// developer for games already there (the TGA nominees and curated games seeded by the app).
 //
 //   npm run import:igdb -- --dry-run          show counts and a sample, write nothing
 //   npm run import:igdb                       import / update
@@ -156,10 +156,13 @@ if (!db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'games'").get()) {
 }
 const unmatched = [];
 if (!opt['skip-nominees']) {
-	const local = db.prepare('SELECT id, name FROM games WHERE igdb_id IS NULL').all();
+	// Nominees (no IGDB id yet) and curated games (IGDB id pinned in seed-data.json, no details yet).
+	const local = db
+		.prepare('SELECT id, name, igdb_id AS igdbId FROM games WHERE igdb_id IS NULL OR cover_url IS NULL')
+		.all();
 	for (const [i, g] of local.entries()) {
-		process.stdout.write(`\rnominees: ${i + 1}/${local.length}`);
-		const pinned = IGDB_IDS[g.name];
+		process.stdout.write(`\rnominees / curated: ${i + 1}/${local.length}`);
+		const pinned = g.igdbId ?? IGDB_IDS[g.name];
 		const hits = pinned
 			? await igdb('games', `${GAME_FIELDS} where id = ${pinned};`)
 			: await igdb('games', `search ${JSON.stringify(g.name)}; ${GAME_FIELDS} limit 10;`);

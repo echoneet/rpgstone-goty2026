@@ -44,7 +44,7 @@ export const categories = sqliteTable('categories', {
 	sortOrder: integer('sort_order').notNull()
 });
 
-/** Shared recommended list per category: TGA nominees + auto-promoted voter-added games. */
+/** Shared recommended list per category: TGA nominees, RPG Stone's curated picks, auto-promoted voter-added games. */
 export const categoryGames = sqliteTable(
 	'category_games',
 	{
@@ -54,7 +54,7 @@ export const categoryGames = sqliteTable(
 		gameId: integer('game_id')
 			.notNull()
 			.references(() => games.id),
-		source: text('source').notNull(), // 'nominee' | 'promoted'
+		source: text('source').notNull(), // 'nominee' | 'curated' | 'promoted'
 		sortOrder: integer('sort_order').notNull()
 	},
 	(t) => [primaryKey({ columns: [t.categoryId, t.gameId] })]

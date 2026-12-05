@@ -69,6 +69,12 @@ function seed() {
 		"INSERT OR IGNORE INTO category_games (category_id, game_id, source, sort_order) VALUES (?, ?, 'nominee', ?)"
 	);
 	const nominees = seedData.nominees as Record<string, string[]>;
+	const curated = seedData.curated as unknown as Record<string, { name: string; igdbId: number }[]>;
+	const insertCurated = sqlite.prepare('INSERT OR IGNORE INTO games (name, igdb_id) VALUES (?, ?)');
+	const curatedId = sqlite.prepare('SELECT id FROM games WHERE igdb_id = ? OR name = ? ORDER BY igdb_id = ? DESC');
+	const insertCuratedCg = sqlite.prepare(
+		"INSERT OR IGNORE INTO category_games (category_id, game_id, source, sort_order) VALUES (?, ?, 'curated', ?)"
+	);
 
 	sqlite.transaction(() => {
 		// Nominees are always in the catalog (an IGDB import later fills in covers, dates and platforms).
@@ -88,6 +94,19 @@ function seed() {
 				if (g) insertCg.run(id, g.id, i);
 			});
 		});
+
+		// RPG Stone's own recommended games (seed-data.json "curated"), shown after the nominees.
+		// Added on every start, so new entries reach existing DBs; an IGDB import fills in their details.
+		for (const [slug, list] of Object.entries(curated)) {
+			if (slug.startsWith('_')) continue;
+			const cat = getCat.get(slug) as { id: number } | undefined;
+			if (!cat) continue;
+			list.forEach(({ name, igdbId }, i) => {
+				insertCurated.run(name, igdbId);
+				const g = curatedId.get(igdbId, name, igdbId) as { id: number } | undefined;
+				if (g) insertCuratedCg.run(cat.id, g.id, 1000 + i);
+			});
+		}
 	})();
 }
 seed();

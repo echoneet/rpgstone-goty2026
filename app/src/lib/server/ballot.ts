@@ -50,7 +50,7 @@ export function categoryGames(userId: number, categoryId: number): ListGame[] {
 		.prepare(
 			`SELECT ${GAME_COLS} FROM category_games cg JOIN games g ON g.id = cg.game_id
 			 WHERE cg.category_id = ? AND g.hidden = 0
-			 ORDER BY CASE cg.source WHEN 'nominee' THEN 0 ELSE 1 END, cg.sort_order, g.name`
+			 ORDER BY CASE cg.source WHEN 'nominee' THEN 0 WHEN 'curated' THEN 1 ELSE 2 END, cg.sort_order, g.name`
 		)
 		.all(categoryId) as GameRow[];
 	const mine = sqlite
