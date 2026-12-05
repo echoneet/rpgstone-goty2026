@@ -32,7 +32,7 @@ export function enqueueVoteReport(ballotId: number, user: SessionUser, edited = 
 	const cats = submittedBallot(ballotId).filter((c) => c.slots.length > 0);
 	// Game of the Year on top, then the rest in page order.
 	cats.sort((a, b) => Number(b.slug === 'game-of-the-year') - Number(a.slug === 'game-of-the-year'));
-	const author = `${user.username} ${edited ? 'แก้ไขบัตรโหวตแล้ว' : 'ส่งบัตรโหวตแล้ว'}`.slice(0, 256);
+	const author = `${user.username} ${edited ? 'อัปเดตบัตรโหวตแล้ว 🔄' : 'ส่งบัตรโหวตแล้ว'}`.slice(0, 256);
 
 	// One inline field per category (Discord shows 3 per row on desktop, stacked on phones):
 	//   Game of the Year
@@ -60,7 +60,7 @@ export function enqueueVoteReport(ballotId: number, user: SessionUser, edited = 
 		embeds: [
 			{
 				author: { name: author, icon_url: avatarUrl(user) },
-				color: 0xf2a66a,
+				color: edited ? 0x5b9bd5 : 0xf2a66a, // updates in blue, first votes in orange
 				description: fields.length ? undefined : 'ไม่ได้เลือกเกมในหมวดใดเลย',
 				fields,
 				timestamp: new Date().toISOString()
