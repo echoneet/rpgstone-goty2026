@@ -18,7 +18,7 @@ Copy `.env.example` to `.env` to enable Discord sign-in and the webhook. The DB 
 
 1. https://discord.com/developers/applications → **New Application** (e.g. "RPG Stone GOTY").
 2. **OAuth2** page: copy **Client ID**, **Reset Secret** → copy **Client Secret**. Under **Redirects** add
-   `http://localhost:5173/auth/discord/callback` (and later `https://goty-2026.echoneet.com/auth/discord/callback`).
+   `http://localhost:5173/auth/discord/callback` (and later `https://rpgstone-goty2026.echoneet.com/auth/discord/callback`).
 3. In the Discord server: channel **Edit Channel → Integrations → Webhooks → New Webhook** → **Copy Webhook URL**.
    Use a private test channel first.
 4. Copy `.env.example` to `.env`, fill `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_WEBHOOK_URL`, and set

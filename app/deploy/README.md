@@ -1,4 +1,7 @@
-# Deploy (Vultr 1 vCPU / 1 GB, Ubuntu 24.04)
+# Deploy (Vultr 1 vCPU / 1 GB, Ubuntu 26.04)
+
+Live at https://rpgstone-goty2026.echoneet.com on 108.61.181.58. The box also runs an Outline VPN
+(Docker, ports 7243 and 9400): leave those containers and ufw rules alone. DNS is proxied by Cloudflare.
 
 Build on your PC (building needs more RAM than the live site), copy the result, install only
 production packages on the server (better-sqlite3 is a native module, so it must be installed there).
@@ -6,13 +9,12 @@ production packages on the server (better-sqlite3 is a native module, so it must
 ## One-time server setup
 
 ```sh
-# swap, so npm installs don't run out of memory
-sudo fallocate -l 1G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
-echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
-
-# Node 22+ and Caddy
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt install -y nodejs build-essential
-sudo apt install -y caddy
+# the box already has 2.3 GB swap. Node 22 from Ubuntu; Caddy from its own repo (Ubuntu's 2.6 is too old for the Caddyfile)
+sudo apt install -y nodejs npm build-essential fail2ban debian-keyring debian-archive-keyring apt-transport-https curl
+curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+curl -1sLf https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt | sudo tee /etc/apt/sources.list.d/caddy-stable.list
+sudo apt update && sudo apt install -y caddy
+sudo ufw allow 80/tcp && sudo ufw allow 443
 
 sudo useradd --system --home /srv/goty --shell /usr/sbin/nologin goty
 sudo mkdir -p /srv/goty/app/data /srv/goty/backups && sudo chown -R goty:goty /srv/goty
@@ -21,10 +23,9 @@ sudo mkdir -p /srv/goty/app/data /srv/goty/backups && sudo chown -R goty:goty /s
 Put the `.env` at `/srv/goty/app/.env` (copy `.env.example`), with at least:
 
 ```
-PUBLIC_ORIGIN=https://goty-2026.echoneet.com
-ORIGIN=https://goty-2026.echoneet.com
-ADDRESS_HEADER=X-Forwarded-For
-XFF_DEPTH=1
+PUBLIC_ORIGIN=https://rpgstone-goty2026.echoneet.com
+ORIGIN=https://rpgstone-goty2026.echoneet.com
+ADDRESS_HEADER=X-Real-IP
 DATABASE_PATH=/srv/goty/app/data/goty.db
 DEV_LOGIN=0
 DISCORD_CLIENT_ID=...  DISCORD_CLIENT_SECRET=...  DISCORD_WEBHOOK_URL=...

@@ -16,7 +16,7 @@ RPG Stone members sign in with Discord, pick one game per category from a curate
 - Any Discord account can vote.
 - A ballot is final once submitted; no edits.
 - Voting has no fixed end date. Echoneet closes it manually from the admin page.
-- Domain goty-2026.echoneet.com gets added later; the site runs on the server's IP until then.
+- Domain rpgstone-goty2026.echoneet.com gets added later; the site runs on the server's IP until then.
 
 ## Award categories
 
@@ -153,5 +153,5 @@ Six steps, each ending in something you can check. Design and minor features sta
 2. **Game list.** IGDB import script, popularity cutoff tuned, admin page to add, hide and tag games. Check: you review the list and fix gaps.
 3. **Voting core.** Discord sign-in, plain ballot page with 23 categories and search, one final ballot per account, admin switch to open and close voting. Check: vote twice with one account and see the second refused.
 4. **Discord report.** Webhook outbox and worker, post showing the voter and all picks. Check: a test vote shows up in a test channel.
-5. **Server setup.** Vultr box with Ubuntu, swap, Caddy, systemd, backups, HTTPS. Check: site loads on the server. Domain goty-2026.echoneet.com is added later and Caddy fetches its certificate then.
+5. **Server setup.** Vultr box with Ubuntu, swap, Caddy, systemd, backups, HTTPS. Check: site loads on the server. Domain rpgstone-goty2026.echoneet.com is added later and Caddy fetches its certificate then.
 6. **Soft launch.** A few RPG Stone members vote on the live site, then the full announcement.
