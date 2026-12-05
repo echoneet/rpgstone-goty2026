@@ -2,7 +2,6 @@ import { sqlite } from './db';
 import type { SessionUser } from './auth';
 import { censoredBallot } from './ballot';
 
-const CENSOR = '████';
 const RANK_LABEL = ['🥇', '🥈', '🥉'];
 
 /** "Best Action / Adventure Game" → "Action / Adventure"; "Game of the Year" stays. */
@@ -37,15 +36,27 @@ export function enqueueVoteReport(ballotId: number, user: SessionUser) {
 	cats.sort((a, b) => Number(b.slug === 'game-of-the-year') - Number(a.slug === 'game-of-the-year'));
 	const author = `${user.username} ส่งบัตรโหวตแล้ว`.slice(0, 256);
 
-	// One line per category: **Action** 🥇███ 🥈Pragmata 🥉███  (embed description ≤ 4096 chars)
-	const lines: string[] = [];
-	let size = 0;
-	for (const c of cats) {
-		const picks = c.slots.map((s) => `${RANK_LABEL[s.rank - 1]}${s.name ? escapeMd(s.name) : CENSOR}`).join(' ');
-		const line = `**${shortName(c.name)}** ${picks}`;
-		if (size + line.length + 1 > 4000) break;
-		size += line.length + 1;
-		lines.push(line);
+	// One inline field per category (Discord shows 3 per row on desktop, stacked on phones):
+	//   Game of the Year
+	//   🥉 Grand Theft Auto VI
+	//   🔒 ซ่อนอีก 2 เกม
+	// Limits: 25 fields, name ≤ 256, value ≤ 1024, all embed text ≤ 6000.
+	const fields: { name: string; value: string; inline: boolean }[] = [];
+	let size = author.length;
+	for (const c of cats.slice(0, 25)) {
+		const shown = c.slots.find((s) => s.name);
+		const hidden = c.slots.length - (shown ? 1 : 0);
+		const value = [
+			shown ? `${RANK_LABEL[shown.rank - 1]} ${escapeMd(shown.name!)}` : null,
+			hidden ? `🔒 ซ่อนอีก ${hidden} เกม` : null
+		]
+			.filter(Boolean)
+			.join('\n')
+			.slice(0, 1024);
+		const name = shortName(c.name).slice(0, 256);
+		if (size + name.length + value.length > 5900) break;
+		size += name.length + value.length;
+		fields.push({ name, value, inline: true });
 	}
 	const payload = {
 		// Empty → Discord uses the name/picture set on the webhook itself (channel → Integrations → Webhooks).
@@ -56,7 +67,8 @@ export function enqueueVoteReport(ballotId: number, user: SessionUser) {
 			{
 				author: { name: author, icon_url: avatarUrl(user) },
 				color: 0xf2a66a,
-				description: lines.length ? lines.join('\n') : 'ไม่ได้เลือกเกมในหมวดใดเลย',
+				description: fields.length ? undefined : 'ไม่ได้เลือกเกมในหมวดใดเลย',
+				fields,
 				timestamp: new Date().toISOString()
 			}
 		]
