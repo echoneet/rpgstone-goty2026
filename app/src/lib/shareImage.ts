@@ -3,10 +3,10 @@
 
 export type ShareCategory = { name: string; slots: { rank: number; name: string | null }[] };
 
-const W = 1200;
+const W = 1500;
 const PAD = 56;
 const GAP = 28;
-const COLS = 2;
+const COLS = 3;
 const COL_W = (W - PAD * 2 - GAP * (COLS - 1)) / COLS;
 const ROW_H = 40;
 const HEAD_H = 34;
