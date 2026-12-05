@@ -83,7 +83,7 @@ Game of the Year · Best RPG · Best Action / Adventure · Best Narrative · Bes
 - No admin page: closing voting, hiding/adding/tagging catalog games and the account-age switch are done with **SQL / small scripts on the server**.
 - Top 3 means `picks` stores a rank: primary key (ballot_id, category_id, rank), unique (ballot_id, category_id, game_id). The header shows `X/25`.
 - Category order (2026-12-05): grouped by theme: genres → indie → platform & live games → craft awards → Most Disappointing → Game of the Year last. Order lives in `app/src/lib/server/db/categories.ts` and syncs to the DB on start.
-- Curated recommended games (2026-12-05): Best Mobile Ongoing Game gets 23 popular live mobile games (Genshin, HSR, RoV, MLBB, Free Fire, PUBG Mobile, …); Best Ongoing Game gets 24 live-service games after its 5 TGA nominees (Marvel Rivals, Valorant, LoL, Destiny 2, …). Listed in `seed-data.json` → `curated` with pinned IGDB ids; shown after nominees.
+- Curated recommended games (2026-12-05): Best Mobile Ongoing Game gets 23 popular live mobile games (Genshin, HSR, RoV, MLBB, Free Fire, PUBG Mobile, …); Best Ongoing Game gets 29 live-service games after its 5 TGA nominees (Marvel Rivals, Valorant, LoL, Destiny 2, …, plus Genshin, HSR, ZZZ, Wuthering Waves, Infinity Nikki). Listed in `seed-data.json` → `curated` with pinned IGDB ids; shown after nominees.
 
 ## Open questions
 
