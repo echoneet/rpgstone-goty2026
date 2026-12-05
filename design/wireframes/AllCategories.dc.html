@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>All categories</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E1E1E}a:hover{color:#000}
+</style>
+</helmet>
+<div style="min-height: 1260px; background: #F4F4F2; color: #1E1E1E; font-family: Inter, system-ui, sans-serif">
+
+
+  <header style="position: sticky; top: 0; z-index: 5; background: #E8873A; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 40px">
+    <a href="Main.dc.html" style="font-size: 13px; font-weight: 700; letter-spacing: .06em; text-decoration: none">← BACK TO CATEGORY</a>
+    <div style="flex: 1; text-align: center; font-size: 15px; font-weight: 800; letter-spacing: .06em">ALL CATEGORIES</div>
+    <div style="display: flex; align-items: baseline; gap: 10px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: .08em">CATEGORIES DONE</span>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">2/8</span>
+    </div>
+  </header>
+
+  <main style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 64px">
+
+    <!-- progress header -->
+    <section style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end">
+      <div>
+        <h1 style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 64px; line-height: 1; font-weight: 700">YOUR BALLOT</h1>
+        <p style="margin: 0; font-size: 17px; color: #3F3F3F">Jump to any category. A category is done when you have ranked 3 games.</p>
+      </div>
+      <div style="min-width: 360px; flex: 0 1 440px">
+        <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 8px">
+          <span>2 of 8 categories done</span><span style="color: #5E5E5E">8 / 24 picks</span>
+        </div>
+        <div style="height: 14px; background: #DADAD6; border-radius: 7px; overflow: hidden">
+          <div style="width: 33%; height: 100%; background: #1E1E1E"></div>
+        </div>
+        <div style="display: flex; gap: 16px; margin-top: 10px; font-size: 12px; color: #3F3F3F">
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #1E1E1E"></span>Done</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #E8873A"></span>In progress</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #8A8A8A"></span>Not started</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- filter tabs -->
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 20px">
+      <button style="padding: 8px 14px; border-radius: 999px; font: 600 13px Inter, sans-serif; border: 1px solid #1E1E1E; background: #1E1E1E; color: #FFFFFF">All (8)</button>
+      <button style="padding: 8px 14px; border-radius: 999px; font: 600 13px Inter, sans-serif; border: 1px solid #1E1E1E; background: #FFFFFF">Not done (6)</button>
+      <button style="padding: 8px 14px; border-radius: 999px; font: 600 13px Inter, sans-serif; border: 1px solid #1E1E1E; background: #FFFFFF">Done (2)</button>
+    </div>
+
+    <!-- category grid -->
+    <section style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="8">
+        <a href="Main.dc.html" style="display: flex; flex-direction: column; gap: 12px; padding: 18px; background: #FFFFFF; border-radius: 6px; text-decoration: none; border: {{c.border}}">
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <span style="font-size: 12px; font-weight: 700; color: #5E5E5E">{{c.num}}</span>
+            <span style="font-size: 11px; font-weight: 800; letter-spacing: .08em; padding: 4px 8px; border-radius: 3px; background: {{c.tagBg}}; color: {{c.tagFg}}">{{c.status}}</span>
+          </div>
+          <div style="font-size: 20px; font-weight: 800; line-height: 1.15; min-height: 46px">{{c.name}}</div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <sc-for list="{{c.picks}}" as="p" hint-placeholder-count="3">
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 13px">
+                <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; background: {{p.medal}}">{{p.n}}</span>
+                <span style="color: {{p.color}}">{{p.name}}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="margin-top: 4px; padding: 11px; text-align: center; font-size: 12px; font-weight: 800; letter-spacing: .08em; border-radius: 4px; background: {{c.btnBg}}; color: {{c.btnFg}}">{{c.btn}}</div>
+        </a>
+      </sc-for>
+    </section>
+
+    <!-- submit -->
+    <section style="margin-top: 40px; padding: 24px 28px; background: #FFFFFF; border: 1px solid #CFCFCB; border-radius: 6px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
+      <div>
+        <div style="font-size: 18px; font-weight: 800">Ready to submit?</div>
+        <div style="font-size: 14px; color: #3F3F3F; margin-top: 4px">6 categories are not done yet. Categories without 3 picks are not counted.<br>Once submitted, your ballot is final — you can’t change it. Voting closes on [CLOSING DATE].</div>
+      </div>
+      <div style="display: flex; gap: 12px">
+        <a href="Main.dc.html" style="padding: 15px 22px; border: 1px solid #1E1E1E; border-radius: 4px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-decoration: none">CONTINUE VOTING</a>
+        <button style="padding: 15px 26px; border: 0; background: #E8873A; border-radius: 4px; font: 800 13px Inter, sans-serif; letter-spacing: .06em">SUBMIT BALLOT</button>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const GOLD = '#F2C14E', SILVER = '#C9CED3', BRONZE = '#D9A273', EMPTY = '#E4E4E0';
+    const data = [
+      ['Game of the Year', ['Game Title C','Game Title A','Game Title G']],
+      ['Best RPG', ['Game Title F','Game Title C','Game Title E']],
+      ['Best Action / Adventure', ['Game Title C','Game Title A']],
+      ['Best Narrative', []],
+      ['Best Art Direction', []],
+      ['Best Soundtrack', []],
+      ['Best Indie', []],
+      ['Most Anticipated', []]
+    ];
+    const medals = [GOLD, SILVER, BRONZE];
+    const cats = data.map(([name, list], i) => {
+      const n = list.length;
+      const s = n === 3 ? 'done' : n > 0 ? 'progress' : 'empty';
+      return {
+        name, num: 'CATEGORY ' + (i + 1),
+        status: s === 'done' ? 'DONE 3/3' : s === 'progress' ? 'IN PROGRESS ' + n + '/3' : 'NOT STARTED',
+        tagBg: s === 'done' ? '#1E1E1E' : s === 'progress' ? '#E8873A' : '#EDEDEA',
+        tagFg: s === 'done' ? '#FFFFFF' : '#1E1E1E',
+        border: s === 'progress' ? '2px solid #E8873A' : '1px solid #CFCFCB',
+        btn: s === 'done' ? 'EDIT PICKS' : s === 'progress' ? 'CONTINUE' : 'START',
+        btnBg: s === 'empty' ? '#2B2B2B' : '#F4F4F2',
+        btnFg: s === 'empty' ? '#FFFFFF' : '#1E1E1E',
+        picks: [0, 1, 2].map(k => ({
+          n: String(k + 1),
+          name: list[k] || '—',
+          medal: list[k] ? medals[k] : EMPTY,
+          color: list[k] ? '#1E1E1E' : '#6B6B6B'
+        }))
+      };
+    });
+    return { cats };
+  }
+}
+</script>
+</body>
+</html>

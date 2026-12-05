@@ -1,0 +1,10 @@
+# /etc/systemd/system/goty-backup.service — nightly SQLite backup (see goty-backup.timer)
+[Unit]
+Description=Back up the GOTY vote database
+
+[Service]
+Type=oneshot
+User=goty
+WorkingDirectory=/srv/goty/app
+EnvironmentFile=/srv/goty/app/.env
+ExecStart=/usr/bin/node scripts/backup.mjs /srv/goty/backups

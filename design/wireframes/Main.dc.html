@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Category vote page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E1E1E}a:hover{color:#000}
+.ph{background-color:#DADAD6;background-image:linear-gradient(to top right,transparent calc(50% - 1px),#B9B9B4 50%,transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#B9B9B4 50%,transparent calc(50% + 1px))}
+</style>
+</helmet>
+<div style="min-height: 1760px; background: #F4F4F2; color: #1E1E1E; font-family: Inter, system-ui, sans-serif">
+
+  <!-- header: category nav + progress + category list (no logo / site nav) -->
+  <header style="position: sticky; top: 0; z-index: 5; background: #E8873A">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 12px 40px">
+      <div style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: .04em">GOTY 2026 · VOTE</div>
+      <div style="flex: 1; display: flex; justify-content: center; align-items: center; gap: 28px">
+        <a href="#" style="font-size: 13px; font-weight: 700; letter-spacing: .06em; text-decoration: none">← PREVIOUS</a>
+        <a href="AllCategories.dc.html" style="font-size: 15px; font-weight: 800; letter-spacing: .06em; text-decoration: none; padding: 8px 14px; border: 2px solid #1E1E1E; border-radius: 4px">VIEW ALL CATEGORIES ▾</a>
+        <a href="#" style="font-size: 13px; font-weight: 700; letter-spacing: .06em; text-decoration: none">NEXT →</a>
+      </div>
+      <div style="display: flex; align-items: baseline; gap: 10px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .08em">CATEGORIES DONE</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">2/8</span>
+      </div>
+    </div>
+    <!-- segmented progress bar: 1 segment per category -->
+    <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; padding: 0 40px 10px">
+      <sc-for list="{{segments}}" as="s" hint-placeholder-count="8">
+        <div style="height: 8px; border-radius: 4px; background: {{s.bg}}; border: {{s.border}}"></div>
+      </sc-for>
+    </div>
+    <!-- category list: jump to any category -->
+    <div style="padding: 4px 40px 14px; display: flex; gap: 8px; overflow-x: auto">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="8">
+        <a href="#" style="flex: none; display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 600; border: {{c.border}}; background: {{c.bg}}; color: {{c.fg}}">
+          <span style="width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; background: {{c.dotBg}}; color: {{c.dotFg}}">{{c.mark}}</span>
+          {{c.name}}
+          <span style="font-size: 11px; opacity: .75">{{c.count}}</span>
+        </a>
+      </sc-for>
+    </div>
+  </header>
+
+  <main style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 64px">
+
+    <!-- hero -->
+    <section style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-start">
+      <div style="max-width: 760px">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: .12em; color: #5E5E5E">CATEGORY 3 OF 8</div>
+        <h1 style="margin: 8px 0 14px; font-family: 'Space Grotesk', sans-serif; font-size: 72px; line-height: .95; font-weight: 700; letter-spacing: -.01em">BEST ACTION / ADVENTURE</h1>
+        <p style="margin: 0; font-size: 18px; line-height: 1.5; color: #3F3F3F">[Category description — one or two lines explaining what this award recognises.]</p>
+      </div>
+      <div style="display: flex; gap: 12px">
+        <button style="padding: 14px 22px; border: 1px solid #1E1E1E; background: transparent; border-radius: 4px; font: 700 13px Inter, sans-serif; letter-spacing: .06em">SHARE</button>
+        <a href="AddGame.dc.html" style="padding: 14px 22px; background: #E8873A; border-radius: 4px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-decoration: none">+ ADD A GAME</a>
+      </div>
+    </section>
+
+    <!-- your ranking -->
+    <section style="margin-top: 36px; background: #FFFFFF; border: 1px solid #CFCFCB; border-radius: 6px; padding: 18px 20px">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px">
+        <div style="font-size: 13px; font-weight: 800; letter-spacing: .12em">YOUR TOP 3 — 2/3 PICKED</div>
+        <div style="font-size: 13px; color: #5E5E5E">Click a card to fill the next slot · drag ⠿ to reorder</div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+        <sc-for list="{{slots}}" as="s" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 6px; min-height: 64px; border: {{s.border}}; background: {{s.bg}}; box-shadow: {{s.shadow}}; cursor: grab">
+            <sc-if value="{{s.filled}}" hint-placeholder-val="{{true}}">
+              <button aria-label="Drag to reorder" style="flex: none; width: 28px; height: 44px; border: 0; background: transparent; cursor: grab; color: #5E5E5E">
+                <svg width="14" height="22" viewBox="0 0 14 22" fill="#5E5E5E" aria-hidden="true"><circle cx="4" cy="4" r="2"></circle><circle cx="10" cy="4" r="2"></circle><circle cx="4" cy="11" r="2"></circle><circle cx="10" cy="11" r="2"></circle><circle cx="4" cy="18" r="2"></circle><circle cx="10" cy="18" r="2"></circle></svg>
+              </button>
+            </sc-if>
+            <div style="flex: none; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; background: {{s.medal}}">{{s.n}}</div>
+            <div style="flex: 1; min-width: 0">
+              <div style="font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #5E5E5E">{{s.label}}</div>
+              <div style="font-size: 16px; font-weight: 700; color: {{s.nameColor}}">{{s.name}}</div>
+            </div>
+            <sc-if value="{{s.filled}}" hint-placeholder-val="{{true}}">
+              <button aria-label="Remove" style="width: 36px; height: 36px; border: 1px solid #BDBDB8; background: #FFFFFF; border-radius: 4px">✕</button>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- toolbar -->
+    <section style="margin: 40px 0 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+      <div style="font-size: 14px; font-weight: 800; letter-spacing: .12em; margin-right: 8px">RECOMMENDED · 9 GAMES</div>
+      <label style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid #BDBDB8; border-radius: 4px; background: #FFFFFF; width: 240px; font-size: 14px; color: #5E5E5E">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E5E5E" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+        <input placeholder="Search games…" aria-label="Search games" style="border: 0; outline: 0; font: inherit; width: 100%; background: transparent">
+      </label>
+      <sc-for list="{{plats}}" as="p" hint-placeholder-count="6">
+        <button style="padding: 8px 14px; border-radius: 999px; font: 600 13px Inter, sans-serif; border: 1px solid #1E1E1E; background: {{p.bg}}; color: {{p.fg}}">{{p.name}}</button>
+      </sc-for>
+      <div style="flex: 1"></div>
+      <button style="padding: 10px 14px; border: 1px solid #BDBDB8; border-radius: 4px; background: #FFFFFF; font: 500 14px Inter, sans-serif">Sort: Release date ▾</button>
+    </section>
+
+    <!-- game grid -->
+    <section style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 22px">
+      <sc-for list="{{games}}" as="g" hint-placeholder-count="9">
+        <article style="display: flex; flex-direction: column">
+          <div class="ph" style="position: relative; aspect-ratio: 1 / 1; border-radius: 3px 3px 0 0; outline: {{g.outline}}; outline-offset: -4px">
+            <span style="position: absolute; left: 10px; bottom: 10px; font-size: 11px; font-weight: 700; color: #5E5E5E; letter-spacing: .08em">COVER ART</span>
+            <sc-if value="{{g.picked}}" hint-placeholder-val="{{false}}">
+              <div style="position: absolute; top: 10px; left: 10px; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; background: {{g.medal}}">{{g.rank}}</div>
+            </sc-if>
+            <sc-if value="{{g.added}}" hint-placeholder-val="{{false}}">
+              <div style="position: absolute; bottom: 10px; right: 10px; background: #1E1E1E; color: #FFFFFF; font-size: 10px; font-weight: 700; letter-spacing: .08em; padding: 4px 7px; border-radius: 3px">ADDED BY YOU</div>
+            </sc-if>
+          </div>
+          <button style="border: 0; padding: 14px 8px; font: 700 13px Inter, sans-serif; letter-spacing: .08em; border-radius: 0 0 3px 3px; background: {{g.btnBg}}; color: {{g.btnFg}}">{{g.btn}}</button>
+          <h3 style="margin: 14px 0 2px; font-size: 17px; font-weight: 800; line-height: 1.2">{{g.title}}</h3>
+          <div style="font-size: 14px; color: #5E5E5E">{{g.dev}}</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px">
+            <sc-for list="{{g.platforms}}" as="p" hint-placeholder-count="3">
+              <span style="font-size: 11px; font-weight: 700; padding: 3px 7px; border: 1px solid #BDBDB8; border-radius: 3px; background: #FFFFFF">{{p.name}}</span>
+            </sc-for>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; color: #3F3F3F">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3F3F3F" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+            {{g.date}}
+          </div>
+        </article>
+      </sc-for>
+      <a href="AddGame.dc.html" style="min-height: 300px; border: 2px dashed #9C9C97; border-radius: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-decoration: none; color: #3F3F3F; font-size: 13px; font-weight: 700; letter-spacing: .08em">
+        <span style="font-size: 44px; font-weight: 300; line-height: 1">+</span>
+        ADD A GAME
+        <span style="font-size: 12px; font-weight: 500; letter-spacing: 0; color: #5E5E5E">Not on the list?</span>
+      </a>
+    </section>
+
+    <!-- bottom category nav -->
+    <section style="margin-top: 56px; padding-top: 28px; border-top: 1px solid #CFCFCB; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+      <a href="#" style="display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; border: 1px solid #BDBDB8; border-radius: 6px; text-decoration: none; background: #FFFFFF; min-width: 260px">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; color: #5E5E5E">← PREVIOUS</span>
+        <span style="font-size: 18px; font-weight: 800">Best RPG</span>
+      </a>
+      <div style="font-size: 14px; color: #5E5E5E">Picks save automatically</div>
+      <a href="#" style="display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; border-radius: 6px; text-decoration: none; background: #1E1E1E; color: #FFFFFF; min-width: 260px; text-align: right">
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; color: #D6D6D2">NEXT →</span>
+        <span style="font-size: 18px; font-weight: 800">Best Narrative</span>
+      </a>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const GOLD = '#F2C14E', SILVER = '#C9CED3', BRONZE = '#D9A273';
+    const status = ['done','done','current','empty','empty','empty','empty','empty'];
+    const names = ['Game of the Year','Best RPG','Best Action / Adventure','Best Narrative','Best Art Direction','Best Soundtrack','Best Indie','Most Anticipated'];
+    const counts = ['3/3','3/3','2/3','0/3','0/3','0/3','0/3','0/3'];
+    const segments = status.map(s => ({
+      bg: s === 'done' ? '#1E1E1E' : s === 'current' ? '#F6C9A3' : 'rgba(30,30,30,.18)',
+      border: s === 'current' ? '2px solid #1E1E1E' : '0'
+    }));
+    const cats = names.map((n, i) => {
+      const s = status[i];
+      return {
+        name: n, count: counts[i],
+        mark: s === 'done' ? '✓' : String(i + 1),
+        bg: s === 'current' ? '#1E1E1E' : '#FBE3CF',
+        fg: s === 'current' ? '#FFFFFF' : '#1E1E1E',
+        border: '1px solid #1E1E1E',
+        dotBg: s === 'done' ? '#1E1E1E' : s === 'current' ? '#E8873A' : '#FFFFFF',
+        dotFg: s === 'done' ? '#FFFFFF' : '#1E1E1E'
+      };
+    });
+    const slots = [
+      { n: '1', label: '1ST', name: 'Game Title C', filled: true, medal: GOLD, border: '2px solid ' + GOLD, nameColor: '#1E1E1E', bg: '#FFFFFF', shadow: 'none' },
+      { n: '2', label: '2ND · DRAGGING', name: 'Game Title A', filled: true, medal: SILVER, border: '2px solid ' + SILVER, nameColor: '#1E1E1E', bg: '#FFFFFF', shadow: '0 8px 20px rgba(0,0,0,.18)' },
+      { n: '3', label: '3RD', name: 'Pick a game below', filled: false, medal: '#E4E4E0', border: '2px dashed #BDBDB8', nameColor: '#6B6B6B', bg: 'transparent', shadow: 'none' }
+    ];
+    const plats = ['All','PC','PS5','Xbox Series','Switch 2','Mobile'].map((n, i) => ({
+      name: n, bg: i === 0 ? '#1E1E1E' : '#FFFFFF', fg: i === 0 ? '#FFFFFF' : '#1E1E1E'
+    }));
+    const P = a => a.map(name => ({ name }));
+    const raw = [
+      { title: 'Game Title A', dev: 'Developer / Publisher', platforms: P(['PC','PS5','Xbox Series']), date: '27 Mar 2026', rank: 2 },
+      { title: 'Game Title B', dev: 'Developer / Publisher', platforms: P(['PS5']), date: '14 Apr 2026' },
+      { title: 'Game Title C', dev: 'Developer / Publisher', platforms: P(['PC','PS5']), date: '9 Sep 2026', rank: 1 },
+      { title: 'Game Title D', dev: 'Developer / Publisher', platforms: P(['Switch 2']), date: '2 Oct 2026' },
+      { title: 'Game Title E', dev: 'Developer / Publisher', platforms: P(['PC','PS5','Xbox Series','Switch 2']), date: '27 Feb 2026' },
+      { title: 'Game Title F', dev: 'Developer / Publisher', platforms: P(['PC']), date: '19 Mar 2026' },
+      { title: 'Game Title G', dev: 'Developer / Publisher', platforms: P(['PS5','Xbox Series']), date: '19 Nov 2026' },
+      { title: 'Game Title H (long name wraps onto two lines)', dev: 'Developer / Publisher', platforms: P(['PC','Mobile']), date: '5 Jun 2026' },
+      { title: 'Game Title I', dev: 'Developer / Publisher', platforms: P(['PC']), date: '12 Aug 2026', added: true }
+    ];
+    const medals = { 1: GOLD, 2: SILVER, 3: BRONZE };
+    const pts = { 1: '+3 PTS', 2: '+2 PTS', 3: '+1 PT' };
+    const games = raw.map(g => {
+      const picked = !!g.rank;
+      return Object.assign({}, g, {
+        picked, added: !!g.added,
+        rank: g.rank ? String(g.rank) : '',
+        medal: medals[g.rank] || '', pts: pts[g.rank] || '',
+        outline: picked ? '4px solid ' + medals[g.rank] : '0',
+        btn: picked ? '#' + g.rank + ' PICK · REMOVE' : 'PICK AS #3',
+        btnBg: picked ? medals[g.rank] : '#2B2B2B',
+        btnFg: picked ? '#1E1E1E' : '#FFFFFF'
+      });
+    });
+    return { segments, cats, slots, plats, games };
+  }
+}
+</script>
+</body>
+</html>

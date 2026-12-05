@@ -1,0 +1,519 @@
+{
+ "games": [
+  {
+   "name": "007 First Light",
+   "developer": "IO Interactive",
+   "publisher": null
+  },
+  {
+   "name": "Control Resonant",
+   "developer": "Remedy Entertainment",
+   "publisher": null
+  },
+  {
+   "name": "Grand Theft Auto VI",
+   "developer": "Rockstar Games",
+   "publisher": null
+  },
+  {
+   "name": "The Legend of Zelda: Ocarina of Time",
+   "developer": "Nintendo",
+   "publisher": null
+  },
+  {
+   "name": "Phantom Blade Zero",
+   "developer": "S-Game",
+   "publisher": null
+  },
+  {
+   "name": "Resident Evil Requiem",
+   "developer": "Capcom",
+   "publisher": null
+  },
+  {
+   "name": "Pragmata",
+   "developer": "Capcom",
+   "publisher": null
+  },
+  {
+   "name": "The Blood of Dawnwalker",
+   "developer": "Rebel Wolves",
+   "publisher": "Bandai Namco Entertainment"
+  },
+  {
+   "name": "Mouse: P.I. for Hire",
+   "developer": "Fumi Games",
+   "publisher": "PlaySide Studios"
+  },
+  {
+   "name": "Ace Combat 8: Wings of Theve",
+   "developer": "Bandai Namco Aces",
+   "publisher": "Bandai Namco Entertainment"
+  },
+  {
+   "name": "Mixtape",
+   "developer": "Beethoven & Dinosaur",
+   "publisher": "Annapurna Interactive"
+  },
+  {
+   "name": "Star Wars: Galactic Racer",
+   "developer": "Fuse Games",
+   "publisher": "Secret Mode"
+  },
+  {
+   "name": "Big Walk",
+   "developer": "House House",
+   "publisher": "Panic"
+  },
+  {
+   "name": "Cairn",
+   "developer": "The Game Bakers",
+   "publisher": null
+  },
+  {
+   "name": "Forever Ago",
+   "developer": "Third Shift",
+   "publisher": "Annapurna Interactive"
+  },
+  {
+   "name": "Life Is Strange: Reunion",
+   "developer": "Deck Nine",
+   "publisher": "Square Enix"
+  },
+  {
+   "name": "lily's world XD",
+   "developer": "SonderingEmily",
+   "publisher": "Kwalee"
+  },
+  {
+   "name": "Denshattack!",
+   "developer": "Undercoders",
+   "publisher": "Fireshine Games"
+  },
+  {
+   "name": "Mewgenics",
+   "developer": "Edmund McMillen, Tyler Glaiel",
+   "publisher": null
+  },
+  {
+   "name": "Mina the Hollower",
+   "developer": "Yacht Club Games",
+   "publisher": null
+  },
+  {
+   "name": "Dressmaker",
+   "developer": "Cozy Lives",
+   "publisher": "Free Lives"
+  },
+  {
+   "name": "Esoteric Ebb",
+   "developer": "Christoffer Bodegård",
+   "publisher": "Raw Fury"
+  },
+  {
+   "name": "Orbitals",
+   "developer": "Shapefarm",
+   "publisher": "Kepler Interactive"
+  },
+  {
+   "name": "Replaced",
+   "developer": "Sad Cat Studios",
+   "publisher": "Thunderful Publishing"
+  },
+  {
+   "name": "Silver Pines",
+   "developer": "Wych Elm",
+   "publisher": "Team17"
+  },
+  {
+   "name": "ARC Raiders",
+   "developer": "Embark Studios",
+   "publisher": null
+  },
+  {
+   "name": "Final Fantasy XIV",
+   "developer": "Square Enix",
+   "publisher": null
+  },
+  {
+   "name": "Fortnite",
+   "developer": "Epic Games",
+   "publisher": null
+  },
+  {
+   "name": "No Man's Sky",
+   "developer": "Hello Games",
+   "publisher": null
+  },
+  {
+   "name": "The Witcher 3: Wild Hunt",
+   "developer": "CD Projekt Red",
+   "publisher": null
+  },
+  {
+   "name": "Crimson Desert",
+   "developer": "Pearl Abyss",
+   "publisher": null
+  },
+  {
+   "name": "Helldivers II",
+   "developer": "Arrowhead Game Studios",
+   "publisher": "Sony Interactive Entertainment"
+  },
+  {
+   "name": "Warframe",
+   "developer": "Digital Extremes",
+   "publisher": null
+  },
+  {
+   "name": "Arknights: Endfield",
+   "developer": "Hypergryph",
+   "publisher": "Gryphline"
+  },
+  {
+   "name": "Monster Hunter Outlanders",
+   "developer": "TiMi Studio Group",
+   "publisher": "Level Infinite"
+  },
+  {
+   "name": "Neverness to Everness",
+   "developer": "Hotta Studio",
+   "publisher": "Perfect World Games"
+  },
+  {
+   "name": "Pokémon Champions",
+   "developer": "The Pokémon Works",
+   "publisher": "The Pokémon Company"
+  },
+  {
+   "name": "Where Winds Meet",
+   "developer": "Everstone Studio",
+   "publisher": "NetEase Games"
+  },
+  {
+   "name": "Forefront",
+   "developer": "Triangle Factory",
+   "publisher": null
+  },
+  {
+   "name": "Into the Radius 2",
+   "developer": "CM Immersive",
+   "publisher": null
+  },
+  {
+   "name": "Little Nightmares VR: Altered Echoes",
+   "developer": "Iconik",
+   "publisher": "Bandai Namco Entertainment"
+  },
+  {
+   "name": "Teenage Mutant Ninja Turtles: Empire City",
+   "developer": "Cortopia Studios",
+   "publisher": "Beyond Frames"
+  },
+  {
+   "name": "Thief VR: Legacy of Shadow",
+   "developer": "Maze Theory",
+   "publisher": "Vertigo Games"
+  },
+  {
+   "name": "Gears of War: E-Day",
+   "developer": "The Coalition",
+   "publisher": "Xbox Game Studios"
+  },
+  {
+   "name": "Onimusha: Way of the Sword",
+   "developer": "Capcom",
+   "publisher": null
+  },
+  {
+   "name": "Saros",
+   "developer": "Housemarque",
+   "publisher": "Sony Interactive Entertainment"
+  },
+  {
+   "name": "Final Fantasy Resonance",
+   "developer": "Lancarse",
+   "publisher": "Square Enix"
+  },
+  {
+   "name": "Fire Emblem: Fortune's Weave",
+   "developer": "Intelligent Systems",
+   "publisher": "Nintendo"
+  },
+  {
+   "name": "Monster Hunter Stories 3: Twisted Reflection",
+   "developer": "Capcom",
+   "publisher": null
+  },
+  {
+   "name": "Trails in the Sky 2nd Chapter",
+   "developer": "Nihon Falcom",
+   "publisher": "GungHo Online Entertainment"
+  },
+  {
+   "name": "2XKO",
+   "developer": "Riot Games",
+   "publisher": null
+  },
+  {
+   "name": "Avatar Legends: The Fighting Game",
+   "developer": "Gameplay Group International",
+   "publisher": "Paramount Games Studio"
+  },
+  {
+   "name": "Invincible VS",
+   "developer": "Quarter Up",
+   "publisher": "Skybound Games"
+  },
+  {
+   "name": "Marvel Tōkon: Fighting Souls",
+   "developer": "Arc System Works",
+   "publisher": "Sony Interactive Entertainment"
+  },
+  {
+   "name": "My Hero Academia: All's Justice",
+   "developer": "Byking",
+   "publisher": "Bandai Namco Entertainment"
+  },
+  {
+   "name": "Lego Batman: Legacy of the Dark Knight",
+   "developer": "TT Games",
+   "publisher": "Warner Bros. Games"
+  },
+  {
+   "name": "Nintendo Switch Sports Resort",
+   "developer": "Nintendo",
+   "publisher": null
+  },
+  {
+   "name": "Pokémon Pokopia",
+   "developer": "Game Freak, Omega Force",
+   "publisher": "Nintendo"
+  },
+  {
+   "name": "Yoshi and the Mysterious Book",
+   "developer": "Good-Feel",
+   "publisher": "Nintendo"
+  },
+  {
+   "name": "Planet Zoo 2",
+   "developer": "Frontier Developments",
+   "publisher": null
+  },
+  {
+   "name": "Slay the Spire II",
+   "developer": "Mega Crit",
+   "publisher": null
+  },
+  {
+   "name": "Star Wars Zero Company",
+   "developer": "Bit Reactor",
+   "publisher": "Electronic Arts"
+  },
+  {
+   "name": "EA Sports FC 27",
+   "developer": "EA Vancouver, EA Romania",
+   "publisher": "Electronic Arts"
+  },
+  {
+   "name": "Forza Horizon 6",
+   "developer": "Playground Games",
+   "publisher": "Xbox Game Studios"
+  },
+  {
+   "name": "Screamer",
+   "developer": "Milestone",
+   "publisher": null
+  },
+  {
+   "name": "Call of Duty: Modern Warfare 4",
+   "developer": "Infinity Ward",
+   "publisher": "Activision"
+  },
+  {
+   "name": "Marathon",
+   "developer": "Bungie",
+   "publisher": null
+  },
+  {
+   "name": "Meccha Chameleon",
+   "developer": "Lemorion_1224",
+   "publisher": null
+  },
+  {
+   "name": "Assassin's Creed Black Flag Resynced",
+   "developer": "Ubisoft Singapore",
+   "publisher": "Ubisoft"
+  },
+  {
+   "name": "Marvel's Wolverine",
+   "developer": "Insomniac Games",
+   "publisher": "Sony Interactive Entertainment"
+  },
+  {
+   "name": "Rhythm Heaven Groove",
+   "developer": "Nintendo",
+   "publisher": null
+  }
+ ],
+ "nominees": {
+  "Game of the Year": [
+   "007 First Light",
+   "Control Resonant",
+   "Grand Theft Auto VI",
+   "The Legend of Zelda: Ocarina of Time",
+   "Phantom Blade Zero",
+   "Resident Evil Requiem"
+  ],
+  "Best Game Direction": [
+   "Control Resonant",
+   "Grand Theft Auto VI",
+   "Pragmata",
+   "Phantom Blade Zero",
+   "Resident Evil Requiem"
+  ],
+  "Best Narrative": [
+   "007 First Light",
+   "The Blood of Dawnwalker",
+   "Control Resonant",
+   "Grand Theft Auto VI",
+   "Resident Evil Requiem"
+  ],
+  "Best Art Direction": [
+   "Control Resonant",
+   "Grand Theft Auto VI",
+   "Mouse: P.I. for Hire",
+   "Phantom Blade Zero",
+   "The Legend of Zelda: Ocarina of Time"
+  ],
+  "Best Score and Music": [
+   "Ace Combat 8: Wings of Theve",
+   "Grand Theft Auto VI",
+   "The Legend of Zelda: Ocarina of Time",
+   "Mixtape",
+   "Phantom Blade Zero"
+  ],
+  "Best Audio Design": [
+   "Ace Combat 8: Wings of Theve",
+   "Control Resonant",
+   "Grand Theft Auto VI",
+   "Resident Evil Requiem",
+   "Star Wars: Galactic Racer"
+  ],
+  "Games for Impact": [
+   "Big Walk",
+   "Cairn",
+   "Forever Ago",
+   "Life Is Strange: Reunion",
+   "lily's world XD",
+   "Mixtape"
+  ],
+  "Best Independent Game": [
+   "Big Walk",
+   "Cairn",
+   "Denshattack!",
+   "Mewgenics",
+   "Mina the Hollower"
+  ],
+  "Best Debut Indie Game": [
+   "Dressmaker",
+   "Esoteric Ebb",
+   "Orbitals",
+   "Replaced",
+   "Silver Pines"
+  ],
+  "Best Ongoing Game": [
+   "ARC Raiders",
+   "Final Fantasy XIV",
+   "Fortnite",
+   "No Man's Sky",
+   "The Witcher 3: Wild Hunt"
+  ],
+  "Best Community Support": [
+   "Crimson Desert",
+   "Helldivers II",
+   "No Man's Sky",
+   "Warframe",
+   "The Witcher 3: Wild Hunt"
+  ],
+  "Best Mobile Game": [
+   "Arknights: Endfield",
+   "Monster Hunter Outlanders",
+   "Neverness to Everness",
+   "Pokémon Champions",
+   "Where Winds Meet"
+  ],
+  "Best VR / AR Game": [
+   "Forefront",
+   "Into the Radius 2",
+   "Little Nightmares VR: Altered Echoes",
+   "Teenage Mutant Ninja Turtles: Empire City",
+   "Thief VR: Legacy of Shadow"
+  ],
+  "Best Action Game": [
+   "Ace Combat 8: Wings of Theve",
+   "Gears of War: E-Day",
+   "Onimusha: Way of the Sword",
+   "Phantom Blade Zero",
+   "Saros"
+  ],
+  "Best Action / Adventure Game": [
+   "007 First Light",
+   "Control Resonant",
+   "Grand Theft Auto VI",
+   "The Legend of Zelda: Ocarina of Time",
+   "Pragmata",
+   "Resident Evil Requiem"
+  ],
+  "Best Role Playing Game": [
+   "The Blood of Dawnwalker",
+   "Final Fantasy Resonance",
+   "Fire Emblem: Fortune's Weave",
+   "Monster Hunter Stories 3: Twisted Reflection",
+   "Trails in the Sky 2nd Chapter"
+  ],
+  "Best Fighting Game": [
+   "2XKO",
+   "Avatar Legends: The Fighting Game",
+   "Invincible VS",
+   "Marvel Tōkon: Fighting Souls",
+   "My Hero Academia: All's Justice"
+  ],
+  "Best Family Game": [
+   "Big Walk",
+   "Lego Batman: Legacy of the Dark Knight",
+   "Nintendo Switch Sports Resort",
+   "Pokémon Pokopia",
+   "Yoshi and the Mysterious Book"
+  ],
+  "Best Sim / Strategy Game": [
+   "Mewgenics",
+   "Planet Zoo 2",
+   "Pokémon Pokopia",
+   "Slay the Spire II",
+   "Star Wars Zero Company"
+  ],
+  "Best Sports / Racing Game": [
+   "EA Sports FC 27",
+   "Forza Horizon 6",
+   "Nintendo Switch Sports Resort",
+   "Screamer",
+   "Star Wars: Galactic Racer"
+  ],
+  "Best Multiplayer Game": [
+   "Big Walk",
+   "Call of Duty: Modern Warfare 4",
+   "Gears of War: E-Day",
+   "Marathon",
+   "Meccha Chameleon",
+   "Orbitals"
+  ],
+  "Innovation in Accessibility": [
+   "Assassin's Creed Black Flag Resynced",
+   "Forza Horizon 6",
+   "Gears of War: E-Day",
+   "Marvel's Wolverine",
+   "Rhythm Heaven Groove"
+  ]
+ }
+}

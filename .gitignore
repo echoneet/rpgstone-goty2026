@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+.claude/settings.local.json
+sshkey-*
+*.pem
+id_rsa*
+id_ed25519*

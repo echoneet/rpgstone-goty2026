@@ -1,0 +1,23 @@
+# /etc/systemd/system/goty.service — the vote app (SvelteKit adapter-node) on 127.0.0.1:3000
+[Unit]
+Description=RPG Stone GOTY 2026 vote
+After=network.target
+
+[Service]
+Type=simple
+User=goty
+WorkingDirectory=/srv/goty/app
+EnvironmentFile=/srv/goty/app/.env
+Environment=NODE_ENV=production HOST=127.0.0.1 PORT=3000
+ExecStart=/usr/bin/node build/index.js
+Restart=always
+RestartSec=3
+MemoryMax=400M
+# hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/goty/app/data /srv/goty/backups
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

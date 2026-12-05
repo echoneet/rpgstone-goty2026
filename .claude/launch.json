@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "goty-app",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "app", "run", "dev"],
+      "port": 5173
+    },
+    {
+      "name": "goty-app-fresh",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "app", "run", "dev", "--", "--port", "5174", "--strictPort", "--bypass-lock"],
+      "env": { "DATABASE_PATH": "data/goty-dev.db", "PUBLIC_ORIGIN": "http://localhost:5174", "DISCORD_WEBHOOK_URL": "" },
+      "port": 5174
+    }
+  ]
+}

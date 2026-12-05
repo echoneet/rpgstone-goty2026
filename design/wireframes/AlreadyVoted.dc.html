@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>You already voted</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E1E1E}a:hover{color:#000}
+</style>
+</helmet>
+<div style="min-height: 1040px; background: #F4F4F2; color: #1E1E1E; font-family: Inter, system-ui, sans-serif">
+  <header style="background: #E8873A; padding: 16px 40px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+    <div style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: .04em">GOTY 2026 · VOTE</div>
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .08em">
+      <span style="width: 20px; height: 20px; border-radius: 50%; background: #1E1E1E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 11px">✓</span>BALLOT SUBMITTED
+    </div>
+  </header>
+
+  <main style="max-width: 1280px; margin: 0 auto; padding: 56px 40px 64px">
+    <section style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+      <div style="max-width: 720px">
+        <div style="width: 64px; height: 64px; border-radius: 50%; background: #1E1E1E; display: flex; align-items: center; justify-content: center; margin-bottom: 18px">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+        </div>
+        <h1 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 64px; line-height: 1; font-weight: 700">YOU ALREADY VOTED</h1>
+        <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #3F3F3F">Thanks, [Member name]. Your ballot was submitted on [SUBMIT DATE]. Each member can vote once, so your picks are locked. Results are announced on [RESULTS DATE].</p>
+      </div>
+      <div style="display: flex; gap: 12px">
+        <button style="padding: 15px 22px; border: 1px solid #1E1E1E; background: transparent; border-radius: 4px; font: 700 13px Inter, sans-serif; letter-spacing: .06em">SHARE MY PICKS</button>
+        <a href="#" style="padding: 15px 22px; background: #E8873A; border-radius: 4px; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-decoration: none">SEE RESULTS (AFTER CLOSE)</a>
+      </div>
+    </section>
+
+    <div style="margin: 44px 0 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline"><span style="font-size: 14px; font-weight: 800; letter-spacing: .12em">YOUR BALLOT · 8 CATEGORIES</span></div>
+    <section style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="8">
+        <div style="background: #FFFFFF; border: 1px solid #CFCFCB; border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 12px; font-weight: 700; color: #5E5E5E">{{c.num}}</div>
+          <div style="font-size: 19px; font-weight: 800; line-height: 1.15; min-height: 44px">{{c.name}}</div>
+          <sc-for list="{{c.picks}}" as="p" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 14px">
+              <span style="flex: none; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; background: {{p.medal}}">{{p.n}}</span>
+              <span style="color: {{p.color}}; background: {{p.bg}}; border-radius: 3px; padding: {{p.pad}}; letter-spacing: {{p.ls}}">{{p.name}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const medals = ['#F2C14E', '#C9CED3', '#D9A273'];
+    const data = [
+      ['Game of the Year', ['Game Title C','Game Title A','Game Title G']],
+      ['Best RPG', ['Game Title F','Game Title C','Game Title E']],
+      ['Best Action / Adventure', ['Game Title C','Game Title A','Game Title J']],
+      ['Best Narrative', ['Game Title A','Game Title E','Game Title C']],
+      ['Best Art Direction', ['Game Title D','Game Title C','Game Title K']],
+      ['Best Soundtrack', ['Game Title G','Game Title F','Game Title A']],
+      ['Best Indie', ['Game Title L','Game Title M']],
+      ['Most Anticipated', []]
+    ];
+    // Random reveal: per category only ONE picked game is shown, the rest are censored.
+    const reveal = [2, 0, 1, 1, 0, 2, 1, 0];
+    const cats = data.map(([name, list], i) => ({
+      name, num: 'CATEGORY ' + (i + 1) + (list.length < 3 ? ' · NOT COUNTED' : ''),
+      picks: [0, 1, 2].map(k => {
+        const has = !!list[k];
+        const shown = has && (k === reveal[i] || list.filter(Boolean).length === 1);
+        const hidden = has && !shown;
+        return {
+          n: String(k + 1),
+          name: !has ? '— no pick' : hidden ? 'HIDDEN GAME' : list[k],
+          medal: has ? medals[k] : '#E4E4E0',
+          color: !has ? '#6B6B6B' : hidden ? '#1E1E1E' : '#1E1E1E',
+          bg: hidden ? '#1E1E1E' : 'transparent',
+          pad: hidden ? '1px 10px' : '0',
+          ls: hidden ? '.04em' : '0'
+        };
+      })
+    }));
+    return { cats };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add a game from the catalog</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1E1E1E}a:hover{color:#000}
+.ph{background-color:#DADAD6;background-image:linear-gradient(to top right,transparent calc(50% - 1px),#B9B9B4 50%,transparent calc(50% + 1px)),linear-gradient(to bottom right,transparent calc(50% - 1px),#B9B9B4 50%,transparent calc(50% + 1px))}
+</style>
+</helmet>
+<div style="width: 880px; height: 820px; box-sizing: border-box; background: rgba(30,30,30,.55); display: flex; align-items: center; justify-content: center; font-family: Inter, system-ui, sans-serif; color: #1E1E1E">
+  <div role="dialog" aria-label="Add a game" style="width: 620px; box-sizing: border-box; background: #FFFFFF; border-radius: 8px; padding: 24px 28px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start">
+      <div>
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">ADD A GAME</h1>
+        <div style="font-size: 14px; color: #3F3F3F; margin-top: 4px">Choose from the RPG Stone game catalog · adding to <b>Best Action / Adventure</b></div>
+      </div>
+      <a href="Main.dc.html" aria-label="Close" style="flex: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #BDBDB8; border-radius: 4px; text-decoration: none">✕</a>
+    </div>
+
+    <label style="display: flex; align-items: center; gap: 8px; padding: 12px 14px; border: 1px solid #8A8A8A; border-radius: 4px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E5E5E" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <input placeholder="Search the catalog…" aria-label="Search the catalog" style="border: 0; outline: 0; font: 500 15px Inter, sans-serif; width: 100%">
+    </label>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px">
+      <span style="padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #1E1E1E; color: #FFFFFF">All platforms</span>
+      <span style="padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid #1E1E1E">PC</span>
+      <span style="padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid #1E1E1E">PS5</span>
+      <span style="padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid #1E1E1E">Xbox Series</span>
+      <span style="padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid #1E1E1E">Switch 2</span>
+      <span style="padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid #1E1E1E">Mobile</span>
+    </div>
+
+    <div style="font-size: 12px; font-weight: 700; letter-spacing: .08em; color: #5E5E5E">CATALOG · 42 GAMES · 7 SHOWN</div>
+    <div style="border: 1px solid #CFCFCB; border-radius: 6px; max-height: 420px; overflow-y: auto">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+        <label style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #E4E4E0; background: {{r.bg}}; opacity: {{r.opacity}}">
+          <input type="checkbox" aria-label="Select game" checked="{{r.checked}}" disabled="{{r.disabled}}" style="width: 18px; height: 18px">
+          <div class="ph" style="flex: none; width: 44px; height: 44px; border-radius: 3px"></div>
+          <div style="flex: 1; min-width: 0">
+            <div style="font-size: 15px; font-weight: 700">{{r.title}}</div>
+            <div style="font-size: 12px; color: #5E5E5E">{{r.dev}} · {{r.plats}}</div>
+          </div>
+          <div style="flex: none; font-size: 13px; color: #3F3F3F; width: 92px; text-align: right">{{r.date}}</div>
+          <div style="flex: none; width: 96px; text-align: right; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #5E5E5E">{{r.tag}}</div>
+        </label>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 4px">
+      <div style="font-size: 14px; font-weight: 700">2 selected</div>
+      <div style="display: flex; gap: 10px">
+        <a href="Main.dc.html" style="padding: 14px 22px; border: 1px solid #1E1E1E; border-radius: 4px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-decoration: none">CANCEL</a>
+        <a href="Main.dc.html" style="padding: 14px 22px; background: #E8873A; border-radius: 4px; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-decoration: none">ADD 2 GAMES</a>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mk = (title, plats, date, state) => ({
+      title, plats, date, dev: 'Developer',
+      checked: state === 'selected',
+      disabled: state === 'listed',
+      tag: state === 'listed' ? 'IN LIST' : state === 'selected' ? 'SELECTED' : '',
+      bg: state === 'selected' ? '#FDF1E6' : '#FFFFFF',
+      opacity: state === 'listed' ? '0.55' : '1'
+    });
+    const rows = [
+      mk('Game Title A', 'PC · PS5 · Xbox', '27 Mar 2026', 'listed'),
+      mk('Game Title J', 'PC · PS5', '3 Jan 2026', 'selected'),
+      mk('Game Title K', 'Switch 2', '22 May 2026', ''),
+      mk('Game Title L', 'PC', '30 Jul 2026', 'selected'),
+      mk('Game Title C', 'PC · PS5', '9 Sep 2026', 'listed'),
+      mk('Game Title M', 'PS5 · Xbox', '15 Oct 2026', ''),
+      mk('Game Title N', 'PC · Mobile', '1 Dec 2026', '')
+    ];
+    return { rows };
+  }
+}
+</script>
+</body>
+</html>

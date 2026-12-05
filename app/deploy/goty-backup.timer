@@ -1,0 +1,10 @@
+# /etc/systemd/system/goty-backup.timer
+[Unit]
+Description=Nightly GOTY vote DB backup
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
