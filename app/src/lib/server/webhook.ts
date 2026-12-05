@@ -59,7 +59,7 @@ export function enqueueVoteReport(ballotId: number, user: SessionUser) {
 			{
 				author: { name: author, icon_url: avatarUrl(user) },
 				color: 0xf2a66a,
-				description: fields.length ? 'Randomly Reveal!!' : 'ไม่ได้เลือกเกมในหมวดใดเลย',
+				description: fields.length ? '**Randomly Reveal!!**' : 'ไม่ได้เลือกเกมในหมวดใดเลย',
 				fields,
 				timestamp: new Date().toISOString()
 			}
