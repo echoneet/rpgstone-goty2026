@@ -1,6 +1,6 @@
 # GOTY 2026 vote — app
 
-SvelteKit + SQLite (better-sqlite3, Drizzle schema + migrations) + Arctic Discord OAuth. All 24 categories.
+SvelteKit + SQLite (better-sqlite3, Drizzle schema + migrations) + Arctic Discord OAuth. All 25 categories.
 Server setup and releases: [deploy/README.md](deploy/README.md).
 
 ## Run locally
@@ -35,7 +35,7 @@ Secrets stay in `.env` (git-ignored). The test sign-in form keeps showing under 
 - Add a game from the catalog (personal, "เพิ่มโดยคุณ"); auto-promote at `settings.promote_threshold` submitted voters
 - Submit once (final), revealed pick chosen at submit; "คุณโหวตไปแล้ว" screen gets only the revealed name from the server
 - Discord webhook outbox (`DISCORD_WEBHOOK_URL`), retries + 429 handling; censored with ████ and names the voter; kept within Discord's embed limits
-- 24 categories; catalog for "เพิ่มเกม" loads on demand (`/api/catalog`)
+- 25 categories; catalog for "เพิ่มเกม" loads on demand (`/api/catalog`)
 - "Share my picks": copy / save a PNG of the censored ballot, drawn in the browser
 - Sign-in rate limit: 10 attempts / 10 min per IP
 - IGDB import: `npm run import:igdb -- --dry-run`, then without `--dry-run` (needs `TWITCH_CLIENT_ID` / `TWITCH_CLIENT_SECRET`)

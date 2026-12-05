@@ -1,5 +1,5 @@
 /**
- * All ballot categories (23 from The Game Awards 2026 + Most Disappointing Game), in page order.
+ * All ballot categories (23 from The Game Awards 2026 + Best Mobile Ongoing Game + Most Disappointing Game), in page order.
  * `nominees` = key in seed-data.json; null = no recommended games (voters use "เพิ่มเกม").
  * Descriptions are synced into the DB on every start, so edit them here.
  */
@@ -71,6 +71,13 @@ export const CATEGORIES: CategoryDef[] = [
 		name: 'Best Mobile Game',
 		nominees: 'Best Mobile Game',
 		description: 'เกมบนมือถือ (iOS / Android) ที่ดีที่สุดของปี'
+	},
+	{
+		slug: 'mobile-ongoing-game',
+		name: 'Best Mobile Ongoing Game',
+		nominees: null,
+		description:
+			'เกมมือถือ (iOS / Android) ที่ยังอัปเดตต่อเนื่องและทำได้ดีที่สุดในปีนี้ ด้วยเนื้อหาใหม่ที่ทำให้ผู้เล่นอยากกลับมาเล่น ไม่จำกัดปีที่วางขาย'
 	},
 	{
 		slug: 'vr-ar-game',

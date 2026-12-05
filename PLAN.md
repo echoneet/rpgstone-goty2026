@@ -3,7 +3,7 @@
 Wireframes: `design/wireframes/` (one `.dc.html` per screen + `canvas.json` with layout and design notes).
 Online canvas view: https://claude.ai/artifact/AffAYa1nz9uJZmbAefDrKS
 Architecture / stack / data model: [docs/architecture-plan.md](docs/architecture-plan.md)
-Status: **Implemented in `app/`** (all 24 categories, share image, IGDB import, migrations, deploy files). See `app/README.md` and `app/deploy/README.md`. Remaining: run the IGDB import, set up the server, soft launch. (`index.html` is the early static prototype.)
+Status: **Implemented in `app/`** (all 25 categories, share image, IGDB import, migrations, deploy files). IGDB catalog imported 2026-12-05 (664 games). See `app/README.md` and `app/deploy/README.md`. Remaining: set up the server, soft launch. (`index.html` is the early static prototype.)
 
 ## Screens
 
@@ -75,13 +75,13 @@ Game of the Year · Best RPG · Best Action / Adventure · Best Narrative · Bes
 - Submit allowed with unfinished categories; partial picks count, empty categories add nothing.
 - UI language: **Thai only**.
 
-- Categories: the 23 game categories in [docs/architecture-plan.md](docs/architecture-plan.md#award-categories) + Most Disappointing Game = **24**. Recommended list per category = its TGA nominees; "+ Add a game" picks from the IGDB-imported catalog.
+- Categories: the 23 game categories in [docs/architecture-plan.md](docs/architecture-plan.md#award-categories) + Best Mobile Ongoing Game (added 2026-12-05, after Best Mobile Game; no recommended games) + Most Disappointing Game = **25**. Recommended list per category = its TGA nominees; "+ Add a game" picks from the IGDB-imported catalog.
 
 - Revealed pick: chosen **once at submit** and stored on the ballot; the same pick shows on the Already voted screen, share image and Discord post.
 - Most Disappointing Game: **no recommended games** — the list starts empty and voters use "+ Add a game". Same catalog and release window as the other categories.
 - Game of the Year is **not required**; any category may be left unfinished.
 - No admin page: closing voting, hiding/adding/tagging catalog games and the account-age switch are done with **SQL / small scripts on the server**.
-- Top 3 means `picks` stores a rank: primary key (ballot_id, category_id, rank), unique (ballot_id, category_id, game_id). The header shows `X/24`.
+- Top 3 means `picks` stores a rank: primary key (ballot_id, category_id, rank), unique (ballot_id, category_id, game_id). The header shows `X/25`.
 
 ## Open questions
 
