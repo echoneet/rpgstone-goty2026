@@ -40,7 +40,7 @@ export function enqueueVoteReport(ballotId: number, user: SessionUser) {
 	// Only the revealed game, without its rank; the hidden picks are not mentioned.
 	// Limits: 25 fields, name ≤ 256, value ≤ 1024, all embed text ≤ 6000.
 	const fields: { name: string; value: string; inline: boolean }[] = [];
-	let size = author.length;
+	let size = author.length + 20; // + description
 	for (const c of cats.slice(0, 25)) {
 		const shown = c.slots.find((s) => s.name);
 		if (!shown) continue;
@@ -59,7 +59,7 @@ export function enqueueVoteReport(ballotId: number, user: SessionUser) {
 			{
 				author: { name: author, icon_url: avatarUrl(user) },
 				color: 0xf2a66a,
-				description: fields.length ? undefined : 'ไม่ได้เลือกเกมในหมวดใดเลย',
+				description: fields.length ? 'Randomly Reveal!!' : 'ไม่ได้เลือกเกมในหมวดใดเลย',
 				fields,
 				timestamp: new Date().toISOString()
 			}
