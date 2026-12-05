@@ -455,7 +455,6 @@
 	<div class="backdrop" role="presentation" onclick={(e) => e.target === e.currentTarget && (addOpen = false)}>
 		<div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="add-title">
 			<h3 id="add-title">เพิ่มเกม</h3>
-			<div class="sub">เลือกจากรายชื่อเกมของ RPG Stone</div>
 			<div class="addtools">
 				<input class="search" placeholder="ค้นหาชื่อเกมหรือผู้พัฒนา" bind:value={addQuery} />
 				{#if catalogPlatforms.length}
@@ -807,7 +806,7 @@
 	}
 
 	main {
-		max-width: 1440px;
+		max-width: 1760px;
 		margin: 0 auto;
 		padding: 48px 48px 64px;
 	}
@@ -978,7 +977,7 @@
 	.grid {
 		margin-top: 40px;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+		grid-template-columns: repeat(6, minmax(0, 1fr));
 		gap: 28px 22px;
 	}
 	.card {
@@ -1159,8 +1158,7 @@
 		font-size: 26px;
 		margin: 0 0 6px;
 	}
-	.modal .sub {
-		color: var(--muted);
+	#add-title {
 		margin-bottom: 16px;
 	}
 	.addtools {
@@ -1244,6 +1242,12 @@
 		color: #ff8a7a;
 		font-size: 14px;
 		margin-top: 10px;
+	}
+
+	@media (max-width: 1400px) {
+		.grid {
+			grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+		}
 	}
 
 	@media (max-width: 900px) {

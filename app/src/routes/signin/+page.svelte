@@ -18,24 +18,28 @@
 </script>
 
 <main>
-	<div class="card">
-		<div class="kicker">RPG Stone · GOTY 2026</div>
-		<h1>เข้าสู่ระบบเพื่อโหวต</h1>
-		<p>โหวตเกมแห่งปีของชาว RPG Stone เลือก 3 อันดับในแต่ละหมวด หนึ่งบัญชีโหวตได้หนึ่งครั้ง</p>
+	<div class="wall" aria-hidden="true">
+		{#each data.covers as c (c.coverUrl)}
+			<img src={c.coverUrl} alt="" loading="lazy" />
+		{/each}
+	</div>
+
+	<section class="panel">
+		<div class="by">RPG Stone</div>
+		<h1>Game of the Year <span>2026</span></h1>
 
 		{#if errorText}<div class="err">{errorText}</div>{/if}
 
 		{#if data.discord}
 			<a class="btn discord" href="/auth/discord?next={encodeURIComponent(data.next)}">
-				<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
+				<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
 					><path
 						fill="currentColor"
 						d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.1-.9-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"
 					/></svg
 				>
-				เข้าสู่ระบบด้วย Discord
+				Discord
 			</a>
-			<div class="note">เราขอแค่ชื่อและรูปโปรไฟล์ Discord ของคุณ ไม่เห็นรหัสผ่าน</div>
 		{:else if !data.devLogin}
 			<div class="err">ยังไม่ได้ตั้งค่าการเข้าสู่ระบบด้วย Discord</div>
 		{/if}
@@ -49,37 +53,53 @@
 				{#if form?.message}<div class="err">{form.message}</div>{/if}
 			</form>
 		{/if}
-	</div>
+	</section>
 </main>
 
 <style>
 	main {
 		min-height: 100vh;
 		display: grid;
-		place-items: center;
-		padding: 24px;
+		grid-template-columns: minmax(0, 1.1fr) minmax(360px, 1fr);
+		background: var(--bg);
 	}
-	.card {
-		width: min(480px, 100%);
-		background: rgba(20, 24, 28, 0.9);
-		border: 1px solid var(--line);
-		border-radius: 8px;
-		padding: 36px;
+	.wall {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		align-content: center;
+		gap: 6px;
+		padding: 6px;
+		max-height: 100vh;
+		overflow: hidden;
+		-webkit-mask-image: linear-gradient(to right, #000 55%, transparent);
+		mask-image: linear-gradient(to right, #000 55%, transparent);
 	}
-	.kicker {
-		color: var(--accent);
-		font-weight: 700;
-		letter-spacing: 0.12em;
-		font-size: 13px;
+	.wall img {
+		width: 100%;
+		aspect-ratio: 3 / 4;
+		object-fit: cover;
+		display: block;
+		filter: saturate(0.75) brightness(0.7);
+	}
+	.panel {
+		align-self: center;
+		max-width: 460px;
+		padding: 48px 40px;
+	}
+	.by {
+		font-weight: 600;
+		color: var(--muted);
+		font-size: 15px;
 	}
 	h1 {
-		margin: 8px 0 12px;
-		font-size: 34px;
+		font-family: var(--serif);
+		font-weight: 400;
+		font-size: clamp(44px, 5.4vw, 68px);
+		line-height: 1;
+		margin: 10px 0 32px;
 	}
-	p {
-		color: #d8d5ce;
-		line-height: 1.6;
-		margin: 0 0 24px;
+	h1 span {
+		color: var(--accent);
 	}
 	.discord {
 		width: 100%;
@@ -89,19 +109,13 @@
 	.discord:hover {
 		background: #4752c4;
 	}
-	.note {
-		margin-top: 10px;
-		font-size: 13px;
-		color: var(--muted);
-		text-align: center;
-	}
 	.err {
 		color: #ff8a7a;
 		margin: 0 0 16px;
 		font-size: 14px;
 	}
 	.dev {
-		margin-top: 28px;
+		margin-top: 32px;
 		padding-top: 20px;
 		border-top: 1px dashed var(--line);
 		display: grid;
@@ -118,5 +132,23 @@
 		padding: 12px;
 		border-radius: 4px;
 		font: inherit;
+	}
+	@media (max-width: 820px) {
+		main {
+			grid-template-columns: 1fr;
+			grid-template-rows: auto 1fr;
+		}
+		.wall {
+			grid-template-columns: repeat(6, 1fr);
+			max-height: 34vh;
+			align-content: start;
+			-webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
+			mask-image: linear-gradient(to bottom, #000 40%, transparent);
+		}
+		.panel {
+			align-self: start;
+			max-width: none;
+			padding: 8px 24px 40px;
+		}
 	}
 </style>
