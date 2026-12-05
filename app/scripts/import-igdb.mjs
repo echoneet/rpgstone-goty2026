@@ -55,6 +55,10 @@ const IGDB_IDS = {
 	'Helldivers II': 250616, // "Helldivers 2"
 	'Neverness to Everness': 308535 // "NTE: Neverness to Everness"
 };
+// Games in the window that fall below --min-ratings / --min-hypes but should be in the catalog anyway.
+const ALWAYS_INCLUDE = [
+	358537 // Village in the Shade (2026-07-30, few IGDB ratings/hypes)
+];
 // IGDB game_type: 0 main game, 4 standalone expansion, 8 remake, 9 remaster, 10 expanded game.
 const GAME_TYPES = '(0,4,8,9,10)';
 
@@ -145,6 +149,9 @@ if (!opt['skip-window']) {
 		if (page.length < 500) break;
 	}
 	console.log();
+	const have = new Set(fetched.map((g) => g.id));
+	const extra = ALWAYS_INCLUDE.filter((id) => !have.has(id));
+	if (extra.length) fetched.push(...(await igdb('games', `${GAME_FIELDS} where id = (${extra.join(',')}); limit 500;`)));
 }
 
 // ---- 2. games already in the DB without IGDB data (nominees, incl. older live games) ----
