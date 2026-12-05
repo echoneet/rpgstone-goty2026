@@ -34,6 +34,7 @@
 		<div class="warn">ยังมี {notFilled.length} หมวดที่เลือกไม่ครบ 3 อันดับ</div>
 	{/if}
 
+	<div class="cats">
 	{#each data.categories as c (c.slug)}
 		<section class="cat" class:partial={c.picks.length < 3}>
 			<div class="chead">
@@ -59,6 +60,7 @@
 			</ol>
 		</section>
 	{/each}
+	</div>
 
 	{#if form?.message}<div class="err">{form.message}</div>{/if}
 
@@ -159,12 +161,25 @@
 		padding: 12px 16px;
 		margin-bottom: 18px;
 	}
+	.cats {
+		display: grid;
+		gap: 14px;
+	}
 	.cat {
 		background: rgba(20, 24, 28, 0.9);
 		border: 1px solid var(--line);
 		border-radius: 8px;
 		padding: 20px 22px;
-		margin-bottom: 14px;
+		min-width: 0;
+	}
+	/* Desktop: two columns of categories */
+	@media (min-width: 960px) {
+		main {
+			max-width: 1200px;
+		}
+		.cats {
+			grid-template-columns: 1fr 1fr;
+		}
 	}
 	.cat.partial {
 		border-color: rgba(242, 166, 106, 0.55);
@@ -227,6 +242,7 @@
 	.gname {
 		font-weight: 700;
 		font-size: 16px;
+		overflow-wrap: anywhere;
 	}
 	.date {
 		font-size: 13px;
