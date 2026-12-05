@@ -119,7 +119,7 @@ const toRow = (g) => {
 		developer: pick('developer'),
 		publisher: pick('publisher'),
 		coverUrl: g.cover?.image_id
-			? `https://images.igdb.com/igdb/image/upload/t_cover_big/${g.cover.image_id}.jpg`
+			? `https://images.igdb.com/igdb/image/upload/t_cover_big_2x/${g.cover.image_id}.jpg`
 			: null,
 		releaseDate: g.first_release_date
 			? new Date(g.first_release_date * 1000).toISOString().slice(0, 10)

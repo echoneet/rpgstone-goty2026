@@ -1000,7 +1000,7 @@
 	}
 	.cover {
 		position: relative;
-		aspect-ratio: 1/1;
+		aspect-ratio: 3/4  /* IGDB covers are 3:4 portraits */;
 		border-radius: 3px 3px 0 0;
 		overflow: hidden;
 		background: #222;

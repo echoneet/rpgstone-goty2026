@@ -77,6 +77,11 @@ function seed() {
 	);
 
 	sqlite.transaction(() => {
+		// Covers imported before the switch to 2x (528×748) images: upgrade them in place.
+		sqlite.exec(
+			"UPDATE games SET cover_url = replace(cover_url, '/t_cover_big/', '/t_cover_big_2x/') WHERE cover_url LIKE '%/t_cover_big/%'"
+		);
+
 		// Nominees are always in the catalog (an IGDB import later fills in covers, dates and platforms).
 		for (const g of seedData.games) insertGame.run(g);
 
