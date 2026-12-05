@@ -723,16 +723,11 @@
 		gap: 8px;
 		padding: 2px 32px 12px;
 		overflow-x: auto;
-		scrollbar-width: none;
+		scrollbar-width: none; /* no scrollbar: the arrows, mouse wheel and touch swipe scroll it */
 		overscroll-behavior-x: contain;
 	}
-	/* Mouse users get a thin scrollbar as a hint that the strip scrolls */
-	@media (pointer: fine) {
-		.chips {
-			scrollbar-width: thin;
-			scrollbar-color: rgba(26, 16, 6, 0.45) transparent;
-			padding-bottom: 8px;
-		}
+	.chips::-webkit-scrollbar {
+		display: none;
 	}
 	.chipnav {
 		position: absolute;
