@@ -2,8 +2,15 @@ import { sqlite } from './db';
 import type { SessionUser } from './auth';
 import { censoredBallot } from './ballot';
 
-const CENSOR = '████████';
+const CENSOR = '████';
 const RANK_LABEL = ['🥇', '🥈', '🥉'];
+
+/** "Best Action / Adventure Game" → "Action / Adventure"; "Game of the Year" stays. */
+export const shortName = (name: string) =>
+	name.replace(/^Best /, '').replace(/ Game$/, '') || name;
+
+/** Game names go inside Discord markdown; escape its control characters. */
+const escapeMd = (s: string) => s.replace(/([\\*_~`|\[\]])/g, '\\$1');
 
 function avatarUrl(user: SessionUser) {
 	if (!user.avatar || user.discordId.startsWith('dev:')) return undefined;
@@ -26,19 +33,19 @@ function botAvatarUrl() {
 /** Called inside the submit transaction: the vote and its report are saved together. */
 export function enqueueVoteReport(ballotId: number, user: SessionUser) {
 	const cats = censoredBallot(ballotId).filter((c) => c.slots.length > 0);
+	// Game of the Year on top, then the rest in page order.
+	cats.sort((a, b) => Number(b.slug === 'game-of-the-year') - Number(a.slug === 'game-of-the-year'));
 	const author = `${user.username} ส่งบัตรโหวตแล้ว`.slice(0, 256);
-	// Discord embed limits: 25 fields, name ≤ 256, value ≤ 1024, all text together ≤ 6000.
-	let budget = 5800 - author.length;
-	const fields: { name: string; value: string; inline: boolean }[] = [];
-	for (const c of cats.slice(0, 25)) {
-		const name = c.name.slice(0, 256);
-		const value = c.slots
-			.map((s) => `${RANK_LABEL[s.rank - 1]} ${s.name ?? CENSOR}`)
-			.join('\n')
-			.slice(0, 1024);
-		if (name.length + value.length > budget) break;
-		budget -= name.length + value.length;
-		fields.push({ name, value, inline: false });
+
+	// One line per category: **Action** 🥇███ 🥈Pragmata 🥉███  (embed description ≤ 4096 chars)
+	const lines: string[] = [];
+	let size = 0;
+	for (const c of cats) {
+		const picks = c.slots.map((s) => `${RANK_LABEL[s.rank - 1]}${s.name ? escapeMd(s.name) : CENSOR}`).join(' ');
+		const line = `**${shortName(c.name)}** ${picks}`;
+		if (size + line.length + 1 > 4000) break;
+		size += line.length + 1;
+		lines.push(line);
 	}
 	const payload = {
 		// Empty → Discord uses the name/picture set on the webhook itself (channel → Integrations → Webhooks).
@@ -49,8 +56,7 @@ export function enqueueVoteReport(ballotId: number, user: SessionUser) {
 			{
 				author: { name: author, icon_url: avatarUrl(user) },
 				color: 0xf2a66a,
-				description: fields.length ? undefined : 'ไม่ได้เลือกเกมในหมวดใดเลย',
-				fields,
+				description: lines.length ? lines.join('\n') : 'ไม่ได้เลือกเกมในหมวดใดเลย',
 				timestamp: new Date().toISOString()
 			}
 		]
