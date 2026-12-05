@@ -9,7 +9,7 @@
 		new Date(data.submittedAt).toLocaleString('th-TH', { dateStyle: 'long', timeStyle: 'short' })
 	);
 
-	// ---- share my picks (image built in the browser from the censored data) ----
+	// ---- share my picks (image built in the browser from the ballot data) ----
 	let shareState = $state<'idle' | 'busy' | 'copied' | 'saved' | 'error'>('idle');
 	const makeImage = () => drawShareImage(data.user.username, data.categories);
 	async function copyImage() {
@@ -68,12 +68,8 @@
 					{#each c.slots as s (s.rank)}
 						<li style="--rank:{RANK_COLORS[s.rank - 1]}">
 							<div class="medal">{s.rank}</div>
-							{#if s.name}
-								<div class="thumb"><Cover name={s.name} url={s.coverUrl} /></div>
-								<div class="gname">{s.name}</div>
-							{:else}
-								<div class="hidden" aria-label="ซ่อนไว้"></div>
-							{/if}
+							<div class="thumb"><Cover name={s.name} url={s.coverUrl} /></div>
+							<div class="gname">{s.name}</div>
 						</li>
 					{/each}
 				</ol>
@@ -180,19 +176,6 @@
 	.gname {
 		font-weight: 700;
 		font-size: 17px;
-	}
-	.hidden {
-		flex: 1;
-		height: 48px;
-		background: #000;
-		border-radius: 4px;
-		display: flex;
-		align-items: center;
-		padding-left: 16px;
-		color: #4b525a;
-		font-weight: 700;
-		letter-spacing: 0.12em;
-		font-size: 13px;
 	}
 	.empty {
 		color: var(--muted);

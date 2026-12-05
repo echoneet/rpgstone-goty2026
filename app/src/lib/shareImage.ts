@@ -1,7 +1,6 @@
-// Draws the censored ballot ("Share my picks") as a PNG. Uses only what the server sent to the
-// Already voted page: the one revealed name per category; other picks are black bars.
+// Draws the submitted ballot ("Share my picks") as a PNG from what the Already voted page shows.
 
-export type ShareCategory = { name: string; slots: { rank: number; name: string | null }[] };
+export type ShareCategory = { name: string; slots: { rank: number; name: string }[] };
 
 const W = 1500;
 const PAD = 56;
@@ -70,7 +69,7 @@ export async function drawShareImage(username: string, categories: ShareCategory
 	ctx.fillStyle = '#9aa3ab';
 	ctx.font = `400 20px ${SANS}`;
 	ctx.fillText(
-		cats.length ? `${cats.length} หมวด · เปิดเผย 1 เกมต่อหมวด` : 'ไม่ได้เลือกเกมในหมวดใดเลย',
+		cats.length ? `${cats.length} หมวด` : 'ไม่ได้เลือกเกมในหมวดใดเลย',
 		PAD,
 		182
 	);
@@ -106,18 +105,9 @@ export async function drawShareImage(username: string, categories: ShareCategory
 
 			const tx = x + CARD_PAD + 40;
 			const tw = COL_W - CARD_PAD * 2 - 40;
-			if (s.name) {
-				ctx.fillStyle = '#f3f1ec';
-				ctx.font = `500 19px ${SANS}`;
-				ctx.fillText(fit(ctx, s.name, tw), tx, cy + 7);
-			} else {
-				ctx.fillStyle = '#000';
-				ctx.strokeStyle = '#2a3036';
-				ctx.beginPath();
-				ctx.roundRect(tx, cy - 12, Math.min(tw, 260), 24, 4);
-				ctx.fill();
-				ctx.stroke();
-			}
+			ctx.fillStyle = '#f3f1ec';
+			ctx.font = `500 19px ${SANS}`;
+			ctx.fillText(fit(ctx, s.name, tw), tx, cy + 7);
 		});
 	}
 

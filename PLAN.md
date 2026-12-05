@@ -56,11 +56,11 @@ Game of the Year · Best RPG · Best Action / Adventure · Best Narrative · Bes
 - Signed in + no ballot → category vote page.
 - Sign-in provider: **TBD** ([Provider A] / [Provider B] in wireframes).
 
-## Censored picks (privacy)
+## Showing submitted picks
 
-- Wherever a submitted ballot is shown (Already voted screen, "Share my picks"): reveal **only one randomly chosen pick per category**; the others show as a black "HIDDEN GAME" bar. Rank numbers stay visible.
-- **Discord webhook**: the message posted when someone votes shows only the one revealed game per category, **without its rank**; hidden picks are not shown or counted (changed 2026-12-05 for readability). Layout: one inline field per category (3 per row on desktop), Game of the Year first.
-- Choose the revealed pick **on the server**, so hidden names never reach the browser or Discord.
+- No censoring (changed 2026-12-06; the earlier "reveal one random pick, hide the rest" rule is dropped).
+- Already voted screen and "Share my picks" show every pick with its rank.
+- **Discord webhook**: one inline field per category (3 per row on desktop), Game of the Year first, listing every pick as `1. Game`, `2. Game`, …
 
 ## Decisions (2026-12-05)
 

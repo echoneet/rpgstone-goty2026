@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import { userAvatarUrl } from '#lib/server/auth.ts';
-import { censoredBallot, getBallot } from '#lib/server/ballot.ts';
+import { getBallot, submittedBallot } from '#lib/server/ballot.ts';
 
 export const load = ({ locals }) => {
 	if (!locals.user) redirect(303, '/signin?next=/voted');
@@ -9,6 +9,6 @@ export const load = ({ locals }) => {
 	return {
 		user: { username: locals.user.username, avatarUrl: userAvatarUrl(locals.user) },
 		submittedAt: ballot.submittedAt,
-		categories: censoredBallot(ballot.id)
+		categories: submittedBallot(ballot.id)
 	};
 };

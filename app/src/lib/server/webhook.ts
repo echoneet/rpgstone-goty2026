@@ -1,6 +1,6 @@
 import { sqlite } from './db';
 import type { SessionUser } from './auth';
-import { censoredBallot } from './ballot';
+import { submittedBallot } from './ballot';
 
 /** "Best Action / Adventure Game" → "Action / Adventure"; "Game of the Year" stays. */
 export const shortName = (name: string) =>
@@ -29,22 +29,24 @@ function botAvatarUrl() {
 
 /** Called inside the submit transaction: the vote and its report are saved together. */
 export function enqueueVoteReport(ballotId: number, user: SessionUser) {
-	const cats = censoredBallot(ballotId).filter((c) => c.slots.length > 0);
+	const cats = submittedBallot(ballotId).filter((c) => c.slots.length > 0);
 	// Game of the Year on top, then the rest in page order.
 	cats.sort((a, b) => Number(b.slug === 'game-of-the-year') - Number(a.slug === 'game-of-the-year'));
 	const author = `${user.username} ส่งบัตรโหวตแล้ว`.slice(0, 256);
 
 	// One inline field per category (Discord shows 3 per row on desktop, stacked on phones):
 	//   Game of the Year
-	//   Grand Theft Auto VI
-	// Only the revealed game, without its rank; the hidden picks are not mentioned.
+	//   1. Grand Theft Auto VI
+	//   2. ...
+	// Every pick, in rank order.
 	// Limits: 25 fields, name ≤ 256, value ≤ 1024, all embed text ≤ 6000.
 	const fields: { name: string; value: string; inline: boolean }[] = [];
 	let size = author.length + 20; // + description
 	for (const c of cats.slice(0, 25)) {
-		const shown = c.slots.find((s) => s.name);
-		if (!shown) continue;
-		const value = escapeMd(shown.name!).slice(0, 1024);
+		const value = c.slots
+			.map((s) => `${s.rank}. ${escapeMd(s.name)}`)
+			.join('\n')
+			.slice(0, 1024);
 		const name = shortName(c.name).slice(0, 256);
 		if (size + name.length + value.length > 5900) break;
 		size += name.length + value.length;
@@ -59,7 +61,7 @@ export function enqueueVoteReport(ballotId: number, user: SessionUser) {
 			{
 				author: { name: author, icon_url: avatarUrl(user) },
 				color: 0xf2a66a,
-				description: fields.length ? '## Randomly Reveal!!' : 'ไม่ได้เลือกเกมในหมวดใดเลย',
+				description: fields.length ? undefined : 'ไม่ได้เลือกเกมในหมวดใดเลย',
 				fields,
 				timestamp: new Date().toISOString()
 			}

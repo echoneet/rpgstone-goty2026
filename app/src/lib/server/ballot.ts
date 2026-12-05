@@ -1,4 +1,3 @@
-import crypto from 'node:crypto';
 import { sqlite, getSetting } from './db';
 import type { SessionUser } from './auth';
 import { enqueueVoteReport } from './webhook';
@@ -124,7 +123,7 @@ export function addGames(userId: number, categoryId: number, gameIds: number[]) 
 }
 
 /**
- * Final submit. Marks the ballot submitted (once), picks the one revealed game per category,
+ * Final submit. Marks the ballot submitted (once),
  * auto-promotes voter-added games that reached the threshold, and queues the Discord report.
  */
 export function submitBallot(user: SessionUser) {
@@ -139,14 +138,6 @@ export function submitBallot(user: SessionUser) {
 		const picked = sqlite
 			.prepare('SELECT category_id AS categoryId, rank, game_id AS gameId FROM picks WHERE ballot_id = ?')
 			.all(ballotId) as { categoryId: number; rank: number; gameId: number }[];
-
-		const byCat = new Map<number, typeof picked>();
-		for (const p of picked) byCat.set(p.categoryId, [...(byCat.get(p.categoryId) ?? []), p]);
-		const reveal = sqlite.prepare('UPDATE picks SET revealed = 1 WHERE ballot_id = ? AND category_id = ? AND rank = ?');
-		for (const [categoryId, list] of byCat) {
-			const chosen = list[crypto.randomInt(list.length)];
-			reveal.run(ballotId, categoryId, chosen.rank);
-		}
 
 		promoteAddedGames(picked);
 		enqueueVoteReport(ballotId, user);
@@ -171,14 +162,14 @@ function promoteAddedGames(picked: { categoryId: number; gameId: number }[]) {
 	}
 }
 
-export type CensoredSlot = { rank: number; name: string | null; coverUrl: string | null };
-export type CensoredCategory = { slug: string; name: string; slots: CensoredSlot[] };
+export type SubmittedSlot = { rank: number; name: string; coverUrl: string | null };
+export type SubmittedCategory = { slug: string; name: string; slots: SubmittedSlot[] };
 
-/** Submitted ballot with only the revealed pick's name per category. Hidden names never leave the server. */
-export function censoredBallot(ballotId: number): CensoredCategory[] {
+/** Submitted ballot with every pick per category, in rank order. */
+export function submittedBallot(ballotId: number): SubmittedCategory[] {
 	const rows = sqlite
 		.prepare(
-			`SELECT c.slug, c.name AS categoryName, p.rank, p.revealed,
+			`SELECT c.slug, c.name AS categoryName, p.rank,
 			        g.name AS gameName, g.cover_url AS coverUrl
 			 FROM picks p JOIN categories c ON c.id = p.category_id JOIN games g ON g.id = p.game_id
 			 WHERE p.ballot_id = ? ORDER BY c.sort_order, p.rank`
@@ -187,19 +178,14 @@ export function censoredBallot(ballotId: number): CensoredCategory[] {
 		slug: string;
 		categoryName: string;
 		rank: number;
-		revealed: number;
 		gameName: string;
 		coverUrl: string | null;
 	}[];
-	const out: CensoredCategory[] = [];
+	const out: SubmittedCategory[] = [];
 	for (const c of listCategories()) {
 		const slots = rows
 			.filter((r) => r.slug === c.slug)
-			.map((r) => ({
-				rank: r.rank,
-				name: r.revealed ? r.gameName : null,
-				coverUrl: r.revealed ? r.coverUrl : null
-			}));
+			.map((r) => ({ rank: r.rank, name: r.gameName, coverUrl: r.coverUrl }));
 		out.push({ slug: c.slug, name: c.name, slots });
 	}
 	return out;

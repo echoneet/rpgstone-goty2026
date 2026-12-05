@@ -101,7 +101,7 @@ export const picks = sqliteTable(
 		gameId: integer('game_id')
 			.notNull()
 			.references(() => games.id),
-		revealed: integer('revealed').notNull().default(0) // chosen once at submit
+		revealed: integer('revealed').notNull().default(0) // no longer used (picks are all shown)
 	},
 	(t) => [
 		primaryKey({ columns: [t.ballotId, t.categoryId, t.rank] }),
