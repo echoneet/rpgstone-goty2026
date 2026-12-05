@@ -141,7 +141,7 @@
 	let addError = $state('');
 	const inList = $derived(new Set(data.games.map((g) => g.id)));
 	type CatalogGame = { id: number; name: string; developer: string | null; platforms: string[]; releaseDate: string | null };
-	const SHOW_MAX = 200;
+	const PAGE_SIZE = 100;
 	let catalogList = $state<CatalogGame[] | null>(null);
 	let catalogError = $state(false);
 	async function loadCatalog() {
@@ -160,7 +160,21 @@
 				(!addPlatform || g.platforms.includes(addPlatform))
 		);
 	});
-	const catalogShown = $derived(catalogMatches.slice(0, SHOW_MAX));
+	// Render in pages; the next page appears when the list is scrolled near its bottom.
+	let showCount = $state(PAGE_SIZE);
+	let catalogEl = $state<HTMLElement>();
+	$effect(() => {
+		void addQuery;
+		void addPlatform;
+		showCount = PAGE_SIZE;
+		if (catalogEl) catalogEl.scrollTop = 0;
+	});
+	const catalogShown = $derived(catalogMatches.slice(0, showCount));
+	function onCatalogScroll(e: Event) {
+		const el = e.currentTarget as HTMLElement;
+		if (showCount < catalogMatches.length && el.scrollTop + el.clientHeight >= el.scrollHeight - 300)
+			showCount += PAGE_SIZE;
+	}
 	function openAdd() {
 		addSel = [];
 		addQuery = '';
@@ -464,7 +478,7 @@
 					</select>
 				{/if}
 			</div>
-			<ul class="catalog">
+			<ul class="catalog" bind:this={catalogEl} onscroll={onCatalogScroll}>
 				{#each catalogShown as g (g.id)}
 					{@const already = inList.has(g.id)}
 					<li class:dis={already}>
@@ -491,8 +505,8 @@
 						{:else if !catalogList}กำลังโหลด…{:else}ไม่พบเกมที่ค้นหา{/if}
 					</li>
 				{/each}
-				{#if catalogMatches.length > SHOW_MAX}
-					<li class="none">แสดง {SHOW_MAX} จาก {catalogMatches.length} เกม พิมพ์ชื่อเพื่อค้นหาเพิ่ม</li>
+				{#if catalogMatches.length > showCount}
+					<li class="none">แสดง {showCount} จาก {catalogMatches.length} เกม เลื่อนลงเพื่อดูเพิ่ม</li>
 				{/if}
 			</ul>
 			{#if addError}<div class="err">{addError}</div>{/if}
