@@ -729,6 +729,54 @@
     "name": "Infinity Nikki",
     "igdbId": 228349
    }
+  ],
+  "esports-game": [
+   {
+    "name": "Counter-Strike 2",
+    "igdbId": 242408
+   },
+   {
+    "name": "Dota 2",
+    "igdbId": 2963
+   },
+   {
+    "name": "League of Legends",
+    "igdbId": 115
+   },
+   {
+    "name": "Mobile Legends: Bang Bang",
+    "igdbId": 79392
+   },
+   {
+    "name": "Valorant",
+    "igdbId": 126459
+   }
+  ],
+  "most-disappointing-game": [
+   {
+    "name": "Highguard",
+    "igdbId": 381250
+   },
+   {
+    "name": "Tokyo Scramble",
+    "igdbId": 388428
+   },
+   {
+    "name": "Code Violet",
+    "igdbId": 328275
+   },
+   {
+    "name": "Aphelion",
+    "igdbId": 348192
+   },
+   {
+    "name": "Samson",
+    "igdbId": 380437
+   },
+   {
+    "name": "Romeo is a Dead Man",
+    "igdbId": 347119
+   }
   ]
  }
 }
