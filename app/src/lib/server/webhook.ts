@@ -15,7 +15,7 @@ function avatarUrl(user: SessionUser) {
 }
 
 /**
- * Bot picture for vote posts. A path such as /discord-avatar.png means a file in static/,
+ * Bot picture for vote posts. A path such as /bot-avatar.png means a file in static/,
  * served by this app at PUBLIC_ORIGIN. Discord fetches it, so the origin must be public (not localhost).
  */
 function botAvatarUrl() {
