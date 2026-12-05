@@ -376,7 +376,7 @@
 					{#if rank >= 0}อันดับ {rank + 1} · เอาออก{:else if picks.length >= 3}ครบ 3 อันดับแล้ว{:else}เลือก{/if}
 				</div>
 				<h3>{g.name}</h3>
-				<div class="dev">{g.developer}{g.publisher ? ` / ${g.publisher}` : ''}</div>
+				<div class="dev">{g.developer}{g.publisher && g.publisher !== g.developer ? ` / ${g.publisher}` : ''}</div>
 				{#if g.platforms.length}
 					<div class="meta">{#each g.platforms as p (p)}<span class="plat">{p}</span>{/each}</div>
 				{/if}

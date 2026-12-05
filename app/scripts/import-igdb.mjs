@@ -48,6 +48,13 @@ const PLATFORMS = {
 	'PlayStation VR2': 'PS VR2',
 	SteamVR: 'SteamVR'
 };
+// Nominees whose TGA name differs from IGDB's: our name → IGDB game id.
+const IGDB_IDS = {
+	'Final Fantasy XIV': 386, // "Final Fantasy XIV Online" (2013 relaunch)
+	'Crimson Desert': 125633, // "Crimson Desert Enhanced"
+	'Helldivers II': 250616, // "Helldivers 2"
+	'Neverness to Everness': 308535 // "NTE: Neverness to Everness"
+};
 // IGDB game_type: 0 main game, 4 standalone expansion, 8 remake, 9 remaster, 10 expanded game.
 const GAME_TYPES = '(0,4,8,9,10)';
 
@@ -152,8 +159,11 @@ if (!opt['skip-nominees']) {
 	const local = db.prepare('SELECT id, name FROM games WHERE igdb_id IS NULL').all();
 	for (const [i, g] of local.entries()) {
 		process.stdout.write(`\rnominees: ${i + 1}/${local.length}`);
-		const hits = await igdb('games', `search ${JSON.stringify(g.name)}; ${GAME_FIELDS} limit 10;`);
-		const exact = hits.filter((h) => norm(h.name) === norm(g.name));
+		const pinned = IGDB_IDS[g.name];
+		const hits = pinned
+			? await igdb('games', `${GAME_FIELDS} where id = ${pinned};`)
+			: await igdb('games', `search ${JSON.stringify(g.name)}; ${GAME_FIELDS} limit 10;`);
+		const exact = pinned ? hits : hits.filter((h) => norm(h.name) === norm(g.name));
 		// Prefer the main game / remake over ports and bundles, then the most rated.
 		const best = (exact.length ? exact : [])
 			.sort((a, b) => (a.game_type === 0 ? -1 : 0) - (b.game_type === 0 ? -1 : 0) || (b.total_rating_count ?? 0) - (a.total_rating_count ?? 0))[0];
@@ -164,7 +174,11 @@ if (!opt['skip-nominees']) {
 }
 
 // ---- write ----
-const rows = fetched.map((g) => ({ ...toRow(g), localId: g._localId ?? null, localName: g._localName ?? null }));
+// Nominee matches first, so a nominee claims its IGDB id before the same game arrives from the window
+// list under IGDB's spelling (which would otherwise be added as a second, separate game).
+const rows = fetched
+	.map((g) => ({ ...toRow(g), localId: g._localId ?? null, localName: g._localName ?? null }))
+	.sort((a, b) => (b.localId ? 1 : 0) - (a.localId ? 1 : 0));
 const byIgdb = db.prepare('SELECT id FROM games WHERE igdb_id = ?');
 const byName = db.prepare('SELECT id, igdb_id AS igdbId FROM games WHERE name = ? COLLATE NOCASE');
 const update = db.prepare(
