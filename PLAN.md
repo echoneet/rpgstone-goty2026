@@ -82,6 +82,7 @@ Game of the Year · Best RPG · Best Action / Adventure · Best Narrative · Bes
 - Game of the Year is **not required**; any category may be left unfinished.
 - No admin page: closing voting, hiding/adding/tagging catalog games and the account-age switch are done with **SQL / small scripts on the server**.
 - Top 3 means `picks` stores a rank: primary key (ballot_id, category_id, rank), unique (ballot_id, category_id, game_id). The header shows `X/25`.
+- Category order (2026-12-05): grouped by theme: genres → indie → platform & live games → craft awards → Most Disappointing → Game of the Year last. Order lives in `app/src/lib/server/db/categories.ts` and syncs to the DB on start.
 
 ## Open questions
 
