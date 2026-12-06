@@ -77,6 +77,8 @@ function seed() {
 	);
 
 	sqlite.transaction(() => {
+		mergeGame('The Legend of Zelda: Ocarina of Time', 'The Legend of Zelda: Ocarina of Time (2026)');
+
 		// Covers imported before the switch to 2x (528×748) images: upgrade them in place.
 		sqlite.exec(
 			"UPDATE games SET cover_url = replace(cover_url, '/t_cover_big/', '/t_cover_big_2x/') WHERE cover_url LIKE '%/t_cover_big/%'"
@@ -115,6 +117,23 @@ function seed() {
 	})();
 }
 seed();
+
+/** Folds a duplicate catalog entry into the one to keep: moves its list entries and votes, then deletes it. */
+function mergeGame(oldName: string, keepName: string) {
+	const find = sqlite.prepare('SELECT id FROM games WHERE name = ?');
+	const old = find.get(oldName) as { id: number } | undefined;
+	if (!old) return;
+	const keep = find.get(keepName) as { id: number } | undefined;
+	if (!keep) {
+		sqlite.prepare('UPDATE games SET name = ? WHERE id = ?').run(keepName, old.id);
+		return;
+	}
+	for (const table of ['category_games', 'added_games', 'picks']) {
+		sqlite.prepare(`UPDATE OR IGNORE ${table} SET game_id = ? WHERE game_id = ?`).run(keep.id, old.id);
+		sqlite.prepare(`DELETE FROM ${table} WHERE game_id = ?`).run(old.id);
+	}
+	sqlite.prepare('DELETE FROM games WHERE id = ?').run(old.id);
+}
 
 export function getSetting(key: string, fallback = ''): string {
 	const row = sqlite.prepare('SELECT value FROM settings WHERE key = ?').get(key) as
